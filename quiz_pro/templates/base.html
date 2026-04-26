@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Quizli{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <!-- ── NAVBAR ── -->
+    <nav class="navbar">
+        <a class="navbar-logo" href="{% url 'home' %}">
+            Quizli<span class="logo-dot"></span>
+        </a>
+        <ul class="navbar-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'quizzes:list' %}">Quizzes</a></li>
+            <!--
+            {% if user.is_authenticated %}
+                <li><a href="#">My Scores</a></li>
+                <li><a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Log Out</a></li>
+            {% else %}
+                <li><a href="{% url 'login' %}">Log In</a></li>
+                <li><a href="#">Join Free</a></li>
+            {% endif %}
+            -->
+        </ul>
+    </nav>
+
+    <!-- ── DJANGO MESSAGES ── -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ── PAGE CONTENT ── -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ── FOOTER ── -->
+    <footer>
+        <p>© {% now "Y" %} Quizli &mdash; Learning made fun 🌱</p>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
