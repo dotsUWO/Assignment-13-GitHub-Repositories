@@ -1,9 +1,84 @@
 {% extends "base.html" %}
 
-{% block title %}
-{{obj.name}
-{% endblock title %}
+{% block title %}{{ obj.name }} — Quizli{% endblock %}
 
 {% block content %}
-{{obj.name}
-{% endblock content %}
+
+<a href="{% url 'quizzes:list' %}" class="btn btn-secondary btn-sm mb-3">← Back to Quizzes</a>
+
+<div class="card">
+    <div class="flex-between flex-wrap" style="gap:1rem; margin-bottom:1.5rem;">
+        <div>
+            <span class="badge
+                {% if obj.subject == 'Math' %}badge-blue
+                {% elif obj.subject == 'English' %}badge-yellow
+                {% else %}badge-green{% endif %}
+                mb-1">
+                {{ obj.subject }}
+            </span>
+            <h1 style="margin:0.4rem 0 0.25rem;">{{ obj.name }}</h1>
+            <p class="text-muted" style="margin:0;">{{ obj.topic }}</p>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="quiz-stats">
+        <div class="stat-item">
+            <span class="stat-icon">📝</span>
+            <span class="stat-value">{{ obj.num_of_questions }}</span>
+            <span class="stat-label">Question{{ obj.num_of_questions|pluralize }}</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">⏱</span>
+            <span class="stat-value">{{ obj.time }}</span>
+            <span class="stat-label">Minute{{ obj.time|pluralize }}</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-icon">🎯</span>
+            <span class="stat-value">{{ obj.subject }}</span>
+            <span class="stat-label">Subject</span>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="text-center" style="padding:1rem 0 0.5rem;">
+        <p class="text-muted mb-2">Ready to test your knowledge? The timer starts when you begin.</p>
+        <a href="{% url 'questions:take' obj.pk %}" class="btn btn-primary btn-lg">
+            Start Quiz →
+        </a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.quiz-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+    padding: 0.5rem 0;
+}
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+}
+.stat-icon { font-size: 1.5rem; }
+.stat-value {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1;
+}
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+</style>
+{% endblock %}

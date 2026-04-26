@@ -23,7 +23,7 @@
         <ul class="navbar-links">
             <li><a href="{% url 'home' %}">Home</a></li>
             <li><a href="{% url 'quizzes:list' %}">Quizzes</a></li>
-            <!--
+            {% comment %}
             {% if user.is_authenticated %}
                 <li><a href="#">My Scores</a></li>
                 <li><a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Log Out</a></li>
@@ -31,7 +31,7 @@
                 <li><a href="{% url 'login' %}">Log In</a></li>
                 <li><a href="#">Join Free</a></li>
             {% endif %}
-            -->
+            {% endcomment %}
         </ul>
     </nav>
 
