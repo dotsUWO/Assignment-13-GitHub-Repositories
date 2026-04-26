@@ -1,5 +1,6 @@
 from django.db import models
 
+#subject options - add history? look into other subs
 DIFF_CHOICES = (
     ('Math', 'Math'),
     ('English', 'English'),
@@ -19,5 +20,6 @@ class Quiz(models.Model):
     def get_questions(self):
         return self.question_set.all()[:self.num_of_questions]
 
+#plural - DOES NOT WORK!!!
 class Meta:
     verbose_name_plural = 'Quizzes'

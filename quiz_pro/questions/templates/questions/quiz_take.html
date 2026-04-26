@@ -4,25 +4,27 @@
  
 {% block content %}
  
-<!-- Header -->
+<!-- header -->
 <div class="flex-between mb-2 flex-wrap" style="gap:1rem;">
     <div>
         <h2 style="margin-bottom:0.2rem;">{{ quiz.name }}</h2>
         <p class="text-muted" style="margin:0;">{{ quiz.topic }}</p>
     </div>
+    <!-- display timer -->
     <div class="timer-badge" id="timer">
         ⏱ <span id="time-display">{{ quiz.time }}:00</span>
     </div>
 </div>
  
-<!-- Progress bar -->
+<!-- progress bar -->
 <div class="progress-wrap mb-3">
     <div class="progress-bar" id="progress-bar" style="width: 0%;"></div>
 </div>
  
 <form method="POST" id="quiz-form">
     {% csrf_token %}
- 
+
+    <!-- a card per question -->
     {% for question, answers in question_data %}
     <div class="card question-card" id="q-card-{{ forloop.counter }}" {% if not forloop.first %}style="display:none;"{% endif %}>
         <div class="flex-between mb-2">
@@ -47,7 +49,7 @@
     </div>
     {% endfor %}
  
-    <!-- Navigation -->
+    <!-- prev/next/submit -->
     <div class="flex-between mt-3">
         <button type="button" class="btn btn-secondary" id="btn-prev" onclick="changeQuestion(-1)" style="display:none;">← Previous</button>
         <button type="button" class="btn btn-primary" id="btn-next" onclick="changeQuestion(1)">Next →</button>
@@ -56,7 +58,8 @@
 </form>
  
 {% endblock %}
- 
+
+<!-- DO NOT FORGET: GET THIS TO STYLE FILE!!!! -->
 {% block extra_css %}
 <style>
 .timer-badge {
@@ -91,7 +94,7 @@
     let current          = 1;
     let secondsLeft      = totalSeconds;
  
-    // ── Timer ──
+    //timer
     const display = document.getElementById('time-display');
     const timerEl = document.getElementById('timer');
  
@@ -107,7 +110,7 @@
         }
     }, 1000);
  
-    // ── Navigation ──
+    //nav
     function showQuestion(n) {
         document.querySelectorAll('.question-card').forEach(c => c.style.display = 'none');
         document.getElementById(`q-card-${n}`).style.display = 'block';
@@ -116,7 +119,7 @@
         document.getElementById('btn-next').style.display   = n < totalQuestions ? 'inline-flex' : 'none';
         document.getElementById('btn-submit').style.display = n === totalQuestions ? 'inline-flex' : 'none';
  
-        // Update progress bar
+        //update progress bar
         const pct = ((n - 1) / totalQuestions) * 100;
         document.getElementById('progress-bar').style.width = pct + '%';
     }
@@ -126,11 +129,11 @@
         showQuestion(current);
     }
  
-    // ── Answer selection ──
+    //answer
     function selectAnswer(input, questionPk) {
-        // Remove selected from all labels for this question
+        //remove selected from all labels for this question
         document.querySelectorAll(`label[id^="label-${questionPk}-"]`).forEach(l => l.classList.remove('selected'));
-        // Add selected to the parent label
+        //add selected to the parent label
         input.closest('label').classList.add('selected');
     }
 </script>

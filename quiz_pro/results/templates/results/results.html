@@ -6,7 +6,7 @@
  
 <div class="card text-center" style="padding: 3rem 2rem;">
  
-    <!-- Score ring -->
+    <!-- score ring -->
     <div class="score-ring-wrap">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
             <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="12"/>
@@ -34,7 +34,7 @@
         </svg>
     </div>
 
-    <!-- Result message -->
+    <!-- result message -->
     <h1 style="margin-top:1.5rem;">
         {% if score >= 100 %}🎉 Excellent!
         {% elif score >= 80 %}👍 Good Job!
@@ -50,7 +50,8 @@
     </p>
 
     <hr class="divider">
-
+    
+    <!-- retry/back buttons -->
     <div class="flex" style="justify-content:center; gap:1rem; flex-wrap:wrap;">
         {% if quiz %}
         <a href="{% url 'questions:take' quiz.pk %}" class="btn btn-secondary">Try Again</a>
@@ -61,6 +62,7 @@
 
 {% endblock %}
 
+<!-- DO NOT FORGET: GET THIS TO STYLE FILE!!!! -->
 {% block extra_css %}
 <style>
 .score-ring-wrap {

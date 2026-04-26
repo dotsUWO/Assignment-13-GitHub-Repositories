@@ -4,6 +4,7 @@
 
 {% block content %}
 
+<!-- back button // returns to quiz list -->
 <a href="{% url 'quizzes:list' %}" class="btn btn-secondary btn-sm mb-3">← Back to Quizzes</a>
 
 <div class="card">
@@ -23,6 +24,7 @@
 
     <hr class="divider">
 
+    <!-- question count, time limit, and subject -->
     <div class="quiz-stats">
         <div class="stat-item">
             <span class="stat-icon">📝</span>
@@ -43,6 +45,7 @@
 
     <hr class="divider">
 
+    <!-- start quiz -->
     <div class="text-center" style="padding:1rem 0 0.5rem;">
         <p class="text-muted mb-2">Ready to test your knowledge? The timer starts when you begin.</p>
         <a href="{% url 'questions:take' obj.pk %}" class="btn btn-primary btn-lg">
@@ -53,6 +56,8 @@
 
 {% endblock %}
 
+
+<!-- DO NOT FORGET: GET THIS TO STYLE FILE!!!! -->
 {% block extra_css %}
 <style>
 .quiz-stats {

@@ -1,8 +1,8 @@
 from django.shortcuts import render, get_object_or_404
 from quizzes.models import Quiz
 
-
 def results_view(request):
+    #score details
     quiz_pk = request.GET.get('quiz')
     score = request.GET.get('score', 0)  # percentage
     total = request.GET.get('total', 0)

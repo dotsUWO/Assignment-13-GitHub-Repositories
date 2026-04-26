@@ -3,7 +3,7 @@
 {% block title %}Quizzes — Quizli{% endblock %}
 
 {% block content %}
-
+<!-- header w/ filters -->
 <div class="flex-between mb-3 flex-wrap" style="gap:1rem;">
     <div>
         <h1 style="margin-bottom:0.25rem;">All Quizzes</h1>
@@ -17,11 +17,13 @@
     </div>
 </div>
 
+<!-- a card per quiz -->
 {% if object_list %}
     <div class="quiz-grid">
         {% for quiz in object_list %}
         <div class="card quiz-card">
             <div class="flex-between mb-1">
+                <!-- color subject -->
                 <span class="badge
                     {% if quiz.subject == 'Math' %}badge-blue
                     {% elif quiz.subject == 'English' %}badge-yellow
@@ -37,6 +39,7 @@
             <hr class="divider">
 
             <div class="flex-between">
+                 <!-- plural DOES NOT WORK! -->
                 <span class="text-muted" style="font-size:0.9rem;">
                     📝 {{ quiz.num_of_questions }} question{{ quiz.num_of_questions|pluralize }}
                 </span>
@@ -46,6 +49,7 @@
         {% endfor %}
     </div>
 {% else %}
+    <!-- no quizzes match != filter  -->
     <div class="card text-center" style="padding:3rem;">
         <div style="font-size:3rem; margin-bottom:1rem;">🎯</div>
         <h3>No quizzes yet</h3>
@@ -55,6 +59,7 @@
 
 {% endblock %}
 
+<!-- DO NOT FORGET: GET THIS TO STYLE FILE!!!! -->
 {% block extra_css %}
 <style>
 .quiz-grid {

@@ -17,5 +17,6 @@ class QuizListView(ListView):
 
 
 def quiz_detail_view(request, pk):
+    #fetch quiz by primary key else 404
     quiz = get_object_or_404(Quiz, pk=pk)
     return render(request, 'quizzes/quiz_detail.html', {'obj': quiz})
