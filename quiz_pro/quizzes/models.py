@@ -1,6 +1,5 @@
 from django.db import models
 
-
 DIFF_CHOICES = (
     ('Math', 'Math'),
     ('English', 'English'),
