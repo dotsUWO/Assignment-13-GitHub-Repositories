@@ -1,11 +1,11 @@
 {% extends "base.html" %}
- 
+
 {% block title %}Results — Quizli{% endblock %}
- 
+
 {% block content %}
- 
-<div class="card text-center" style="padding: 3rem 2rem;">
- 
+
+<div class="card text-center results-card">
+
     <!-- score ring -->
     <div class="score-ring-wrap">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
@@ -35,24 +35,24 @@
     </div>
 
     <!-- result message -->
-    <h1 style="margin-top:1.5rem;">
+    <h1 class="results-title">
         {% if score >= 100 %}🎉 Excellent!
         {% elif score >= 80 %}👍 Good Job!
         {% else %}🙂 Keep Practising!{% endif %}
     </h1>
 
     {% if quiz %}
-    <p class="text-muted mb-1">{{ quiz.name }} &mdash; {{ quiz.topic }}</p>
+    <p class="text-muted results-quiz-name">{{ quiz.name }} &mdash; {{ quiz.topic }}</p>
     {% endif %}
 
-    <p style="font-size:1.15rem; font-family:'Fredoka',sans-serif; color:var(--text-dark); margin:0.75rem 0 1.75rem;">
+    <p class="results-score-summary">
         You got <strong>{{ got }}</strong> out of <strong>{{ total }}</strong> correct.
     </p>
 
     <hr class="divider">
-    
+
     <!-- retry/back buttons -->
-    <div class="flex" style="justify-content:center; gap:1rem; flex-wrap:wrap;">
+    <div class="flex results-actions">
         {% if quiz %}
         <a href="{% url 'questions:take' quiz.pk %}" class="btn btn-secondary">Try Again</a>
         {% endif %}
@@ -60,21 +60,6 @@
     </div>
 </div>
 
-{% endblock %}
-
-<!-- DO NOT FORGET: GET THIS TO STYLE FILE!!!! -->
-{% block extra_css %}
-<style>
-.score-ring-wrap {
-    width: 180px;
-    height: 180px;
-    margin: 0 auto;
-}
-.score-ring-wrap svg {
-    width: 100%;
-    height: 100%;
-}
-</style>
 {% endblock %}
 
 {% block extra_js %}

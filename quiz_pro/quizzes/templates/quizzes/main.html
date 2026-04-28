@@ -11,9 +11,11 @@
     </div>
     <div class="flex gap-1 flex-wrap">
         <a href="?subject=" class="btn btn-secondary btn-sm {% if not request.GET.subject %}btn-primary{% endif %}">All</a>
-        <a href="?subject=Math"    class="btn btn-secondary btn-sm {% if request.GET.subject == 'Math' %}btn-primary{% endif %}">Math</a>
+        <a href="?subject=Math" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Math' %}btn-primary{% endif %}">Math</a>
         <a href="?subject=English" class="btn btn-secondary btn-sm {% if request.GET.subject == 'English' %}btn-primary{% endif %}">English</a>
         <a href="?subject=Science" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Science' %}btn-primary{% endif %}">Science</a>
+        <a href="?subject=Social Studies" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Science' %}btn-primary{% endif %}">Social Studies</a>
+        <a href="?subject=Other" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Science' %}btn-primary{% endif %}">Other</a>
     </div>
 </div>
 
@@ -24,23 +26,17 @@
         <div class="card quiz-card">
             <div class="flex-between mb-1">
                 <!-- color subject -->
-                <span class="badge
-                    {% if quiz.subject == 'Math' %}badge-blue
-                    {% elif quiz.subject == 'English' %}badge-yellow
-                    {% else %}badge-green{% endif %}">
-                    {{ quiz.subject }}
-                </span>
-                <span class="text-muted" style="font-size:0.85rem;">⏱ {{ quiz.time }} min</span>
+                <span class="badge {% if quiz.subject == 'Math' %}badge-blue{% elif quiz.subject == 'English' %}badge-yellow{% elif quiz.subject == 'Science' %}badge-green{% elif quiz.subject == 'Social Studies' %}badge-coral{% else %}badge-grey{% endif %}">{{ quiz.subject }}</span>
+                <span class="text-muted quiz-card-meta">⏱ {{ quiz.time }} min</span>
             </div>
 
-            <h3 class="card-title" style="margin-top:0.5rem;">{{ quiz.name }}</h3>
+            <h3 class="card-title mt-1">{{ quiz.name }}</h3>
             <p class="card-muted">{{ quiz.topic }}</p>
 
             <hr class="divider">
 
             <div class="flex-between">
-                 <!-- plural DOES NOT WORK! -->
-                <span class="text-muted" style="font-size:0.9rem;">
+                <span class="text-muted quiz-card-actions">
                     📝 {{ quiz.num_of_questions }} question{{ quiz.num_of_questions|pluralize }}
                 </span>
                 <a href="{% url 'quizzes:detail' quiz.pk %}" class="btn btn-primary btn-sm">Start →</a>
@@ -49,31 +45,12 @@
         {% endfor %}
     </div>
 {% else %}
-    <!-- no quizzes match != filter  -->
-    <div class="card text-center" style="padding:3rem;">
-        <div style="font-size:3rem; margin-bottom:1rem;">🎯</div>
+    <!-- no quizzes match filter -->
+    <div class="card text-center empty-state">
+        <div class="empty-state-icon">🎯</div>
         <h3>No quizzes yet</h3>
         <p class="text-muted">Check back soon — new quizzes are on the way!</p>
     </div>
 {% endif %}
 
-{% endblock %}
-
-<!-- DO NOT FORGET: GET THIS TO STYLE FILE!!!! -->
-{% block extra_css %}
-<style>
-.quiz-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-    gap: 1.25rem;
-}
-.quiz-card {
-    margin-bottom: 0;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.quiz-card:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lg);
-}
-</style>
 {% endblock %}

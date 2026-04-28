@@ -1,26 +1,26 @@
 {% extends "base.html" %}
- 
+
 {% block title %}{{ quiz.name }} — Quizli{% endblock %}
- 
+
 {% block content %}
- 
+
 <!-- header -->
-<div class="flex-between mb-2 flex-wrap" style="gap:1rem;">
+<div class="flex-between mb-2 flex-wrap quiz-take-header">
     <div>
-        <h2 style="margin-bottom:0.2rem;">{{ quiz.name }}</h2>
-        <p class="text-muted" style="margin:0;">{{ quiz.topic }}</p>
+        <h2 class="quiz-take-title">{{ quiz.name }}</h2>
+        <p class="text-muted quiz-take-topic">{{ quiz.topic }}</p>
     </div>
     <!-- display timer -->
     <div class="timer-badge" id="timer">
         ⏱ <span id="time-display">{{ quiz.time }}:00</span>
     </div>
 </div>
- 
+
 <!-- progress bar -->
 <div class="progress-wrap mb-3">
     <div class="progress-bar" id="progress-bar" style="width: 0%;"></div>
 </div>
- 
+
 <form method="POST" id="quiz-form">
     {% csrf_token %}
 
@@ -30,8 +30,8 @@
         <div class="flex-between mb-2">
             <span class="badge badge-blue">Question {{ forloop.counter }} of {{ question_data|length }}</span>
         </div>
-        <h3 style="margin-bottom:1.2rem;">{{ question.text }}</h3>
- 
+        <h3 class="mb-2">{{ question.text }}</h3>
+
         <div class="answers-list">
             {% for answer in answers %}
             <label class="answer-option" id="label-{{ question.pk }}-{{ answer.pk }}">
@@ -48,7 +48,7 @@
         </div>
     </div>
     {% endfor %}
- 
+
     <!-- prev/next/submit -->
     <div class="flex-between mt-3">
         <button type="button" class="btn btn-secondary" id="btn-prev" onclick="changeQuestion(-1)" style="display:none;">← Previous</button>
@@ -56,48 +56,20 @@
         <button type="submit" class="btn btn-success btn-lg" id="btn-submit" style="display:none;">Submit Quiz ✓</button>
     </div>
 </form>
- 
+
 {% endblock %}
 
-<!-- DO NOT FORGET: GET THIS TO STYLE FILE!!!! -->
-{% block extra_css %}
-<style>
-.timer-badge {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 600;
-    background: var(--white);
-    border: 2px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 0.4rem 1.2rem;
-    color: var(--text-dark);
-    box-shadow: var(--shadow-sm);
-    transition: color 0.3s, border-color 0.3s;
-}
-.timer-badge.warning { color: #B94040; border-color: #E08080; }
- 
-.question-card { animation: fadeUp 0.3s ease both; }
- 
-.answer-option {
-    display: block;
-    cursor: pointer;
-    user-select: none;
-}
-.answer-option input { pointer-events: none; }
-</style>
-{% endblock %}
- 
 {% block extra_js %}
 <script>
     const totalQuestions = {{ question_data|length }};
     const totalSeconds   = {{ quiz.time }} * 60;
     let current          = 1;
     let secondsLeft      = totalSeconds;
- 
+
     //timer
     const display = document.getElementById('time-display');
     const timerEl = document.getElementById('timer');
- 
+
     const interval = setInterval(() => {
         secondsLeft--;
         const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
@@ -109,26 +81,26 @@
             document.getElementById('quiz-form').submit();
         }
     }, 1000);
- 
+
     //nav
     function showQuestion(n) {
         document.querySelectorAll('.question-card').forEach(c => c.style.display = 'none');
         document.getElementById(`q-card-${n}`).style.display = 'block';
- 
+
         document.getElementById('btn-prev').style.display   = n > 1 ? 'inline-flex' : 'none';
         document.getElementById('btn-next').style.display   = n < totalQuestions ? 'inline-flex' : 'none';
         document.getElementById('btn-submit').style.display = n === totalQuestions ? 'inline-flex' : 'none';
- 
+
         //update progress bar
         const pct = ((n - 1) / totalQuestions) * 100;
         document.getElementById('progress-bar').style.width = pct + '%';
     }
- 
+
     function changeQuestion(dir) {
         current = Math.min(Math.max(current + dir, 1), totalQuestions);
         showQuestion(current);
     }
- 
+
     //answer
     function selectAnswer(input, questionPk) {
         //remove selected from all labels for this question

@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ obj.name }} — Quizli{% endblock %}
+{% block title %}{{ obj.name }} - Quizli{% endblock %}
 
 {% block content %}
 
@@ -8,17 +8,19 @@
 <a href="{% url 'quizzes:list' %}" class="btn btn-secondary btn-sm mb-3">← Back to Quizzes</a>
 
 <div class="card">
-    <div class="flex-between flex-wrap" style="gap:1rem; margin-bottom:1.5rem;">
+    <div class="flex-between flex-wrap quiz-detail-header">
         <div>
             <span class="badge
-                {% if obj.subject == 'Math' %}badge-blue
-                {% elif obj.subject == 'English' %}badge-yellow
-                {% else %}badge-green{% endif %}
+                {% if quiz.subject == 'Math' %}badge-blue
+                    {% elif quiz.subject == 'English' %}badge-yellow
+                    {% elif quiz.subject == 'Science' %}badge-green
+                    {% elif quiz.subject == 'Social Studies' %}badge-coral
+                    {% else %}badge-grey{% endif %}">
                 mb-1">
                 {{ obj.subject }}
             </span>
-            <h1 style="margin:0.4rem 0 0.25rem;">{{ obj.name }}</h1>
-            <p class="text-muted" style="margin:0;">{{ obj.topic }}</p>
+            <h1 class="quiz-detail-name">{{ obj.name }}</h1>
+            <p class="text-muted quiz-detail-topic">{{ obj.topic }}</p>
         </div>
     </div>
 
@@ -46,7 +48,7 @@
     <hr class="divider">
 
     <!-- start quiz -->
-    <div class="text-center" style="padding:1rem 0 0.5rem;">
+    <div class="text-center quiz-start-hint">
         <p class="text-muted mb-2">Ready to test your knowledge? The timer starts when you begin.</p>
         <a href="{% url 'questions:take' obj.pk %}" class="btn btn-primary btn-lg">
             Start Quiz →
@@ -54,36 +56,4 @@
     </div>
 </div>
 
-{% endblock %}
-
-
-<!-- DO NOT FORGET: GET THIS TO STYLE FILE!!!! -->
-{% block extra_css %}
-<style>
-.quiz-stats {
-    display: flex;
-    justify-content: center;
-    gap: 2.5rem;
-    flex-wrap: wrap;
-    padding: 0.5rem 0;
-}
-.stat-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
-}
-.stat-icon { font-size: 1.5rem; }
-.stat-value {
-    font-family: 'Fredoka', sans-serif;
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: var(--text-dark);
-    line-height: 1;
-}
-.stat-label {
-    font-size: 0.85rem;
-    color: var(--text-light);
-}
-</style>
 {% endblock %}
