@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile — Quizli{% endblock %}
+
+{% block content %}
+
+<!-- header -->
+<div class="flex-between mb-3 flex-wrap" style="gap:1rem;">
+    <div>
+        <h2 style="margin-bottom:0.2rem;">{{ request.user.username }}'s Profile</h2>
+        <p class="text-muted" style="margin:0;">{{ request.user.email }}</p>
+    </div>
+    <form method="POST" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondary btn-sm">Log Out</button>
+    </form>
+</div>
+
+<!-- stat cards -->
+<div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap:1rem; margin-bottom:1.5rem;">
+    <div class="card text-center" style="margin-bottom:0; padding:1.5rem 1rem;">
+        <div style="font-size:2rem; font-family:'Fredoka',sans-serif; font-weight:700; color:var(--cornflower);">{{ total_taken }}</div>
+        <div class="text-muted" style="font-size:0.9rem;">Quizzes Taken</div>
+    </div>
+    <div class="card text-center" style="margin-bottom:0; padding:1.5rem 1rem;">
+        <div style="font-size:2rem; font-family:'Fredoka',sans-serif; font-weight:700; color:var(--sage);">{{ avg_score }}%</div>
+        <div class="text-muted" style="font-size:0.9rem;">Average Score</div>
+    </div>
+    <div class="card text-center" style="margin-bottom:0; padding:1.5rem 1rem;">
+        <div style="font-size:2rem; font-family:'Fredoka',sans-serif; font-weight:700; color:#D4AE2E;">{{ best_score }}%</div>
+        <div class="text-muted" style="font-size:0.9rem;">Best Score</div>
+    </div>
+</div>
+
+<!-- score history -->
+<h3 style="margin-bottom:1rem;">Score History</h3>
+
+{% if grouped %}
+    {% for quiz_name, attempts in grouped.items %}
+    <div class="card" style="margin-bottom:1rem;">
+        <div class="flex-between mb-2">
+            <h3 style="margin:0;">{{ quiz_name }}</h3>
+            <span class="badge badge-blue">{{ attempts|length }} attempt{{ attempts|length|pluralize }}</span>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.5rem;">
+            {% for result in attempts %}
+            <div class="flex-between" style="padding:0.6rem 0.8rem; border-radius:var(--radius-md); background:var(--floral-white); border:1.5px solid var(--border);">
+                <span style="font-family:'Fredoka',sans-serif; font-size:1.1rem; font-weight:600;
+                    color:{% if result.score >= 80 %}var(--sage-dark){% elif result.score >= 50 %}var(--cornflower-dark){% else %}#B94040{% endif %};">
+                    {{ result.score|floatformat:0 }}%
+                </span>
+                <span class="text-muted" style="font-size:0.85rem;">{{ result.created|date:"M j, Y · g:i A" }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card text-center" style="padding:3rem;">
+        <div style="font-size:3rem; margin-bottom:1rem;">🎯</div>
+        <h3>No quizzes taken yet</h3>
+        <p class="text-muted mb-2">Complete a quiz to see your scores here.</p>
+        <a href="{% url 'quizzes:list' %}" class="btn btn-primary">Browse Quizzes →</a>
+    </div>
+{% endif %}
+
+{% endblock %}

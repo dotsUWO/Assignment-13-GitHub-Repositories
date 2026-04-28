@@ -5,11 +5,13 @@ DIFF_CHOICES = (
     ('Math', 'Math'),
     ('English', 'English'),
     ('Science', 'Science'),
+    ('Social Studies', 'Social Studies'),
+    ('Other', 'Other'),
 )
 
 class Quiz(models.Model):
     name = models.CharField(max_length=150)
-    subject = models.CharField(max_length=7, choices=DIFF_CHOICES, default='Math')
+    subject = models.CharField(max_length=50, choices=DIFF_CHOICES, default='Math')
     topic = models.CharField(max_length=150)
     num_of_questions = models.IntegerField()
     time = models.IntegerField(help_text='duration of the quiz in minutes')
@@ -21,5 +23,5 @@ class Quiz(models.Model):
         return self.question_set.all()[:self.num_of_questions]
 
 #plural - DOES NOT WORK!!!
-class Meta:
-    verbose_name_plural = 'Quizzes'
+    class Meta:
+        verbose_name_plural = 'Quizzes'

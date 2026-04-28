@@ -18,7 +18,6 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-
 from quizzes.views import QuizListView
 
 urlpatterns = [
@@ -27,6 +26,7 @@ urlpatterns = [
     path('quizzes/', include('quizzes.urls', namespace='quizzes')),
     path('quizzes/', include('questions.urls', namespace='questions')),
     path('results/', include('results.urls', namespace='results')),
+    path('accounts/', include('accounts.urls', namespace='accounts')),
+    path('accounts/', include('django.contrib.auth.urls')),
 ]
-
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

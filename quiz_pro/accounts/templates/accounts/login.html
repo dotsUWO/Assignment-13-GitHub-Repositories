@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Log In — Quizli{% endblock %}
+
+{% block content %}
+<div style="max-width: 420px; margin: 2rem auto;">
+    <div class="card">
+        <div class="text-center mb-3">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">👋</div>
+            <h2 style="margin-bottom: 0.25rem;">Welcome back</h2>
+            <p class="text-muted">Log in to track your quiz scores</p>
+        </div>
+
+        <hr class="divider">
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    id="id_username"
+                    placeholder="Your username"
+                    value="{{ form.username.value|default:'' }}"
+                    autocomplete="username"
+                    required
+                >
+                {% if form.username.errors %}
+                    <p style="color:#B94040; font-size:0.85rem; margin-top:0.3rem;">{{ form.username.errors|join:", " }}</p>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="id_password">Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    id="id_password"
+                    placeholder="Your password"
+                    autocomplete="current-password"
+                    required
+                >
+                {% if form.non_field_errors %}
+                    <p style="color:#B94040; font-size:0.85rem; margin-top:0.3rem;">{{ form.non_field_errors|join:", " }}</p>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%; justify-content:center; margin-top:0.5rem;">
+                Log In →
+            </button>
+        </form>
+
+        <hr class="divider">
+
+        <p class="text-center text-muted" style="margin:0;">
+            Don't have an account?
+            <a href="{% url 'accounts:register' %}">Join free</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
