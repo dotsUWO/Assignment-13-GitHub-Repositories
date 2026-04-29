@@ -10,13 +10,12 @@
 <div class="card">
     <div class="flex-between flex-wrap quiz-detail-header">
         <div>
-            <span class="badge
-                {% if quiz.subject == 'Math' %}badge-blue
-                    {% elif quiz.subject == 'English' %}badge-yellow
-                    {% elif quiz.subject == 'Science' %}badge-green
-                    {% elif quiz.subject == 'Social Studies' %}badge-coral
-                    {% else %}badge-grey{% endif %}">
-                mb-1">
+            <span class="badge mb-1
+                {% if obj.subject == 'Math' %}badge-blue
+                {% elif obj.subject == 'English' %}badge-yellow
+                {% elif obj.subject == 'Science' %}badge-green
+                {% elif obj.subject == 'Social Studies' %}badge-coral
+                {% else %}badge-grey{% endif %}">
                 {{ obj.subject }}
             </span>
             <h1 class="quiz-detail-name">{{ obj.name }}</h1>
@@ -39,7 +38,7 @@
             <span class="stat-label">Minute{{ obj.time|pluralize }}</span>
         </div>
         <div class="stat-item">
-            <span class="stat-icon">🎯</span>
+            <span class="stat-icon">✨</span>
             <span class="stat-value">{{ obj.subject }}</span>
             <span class="stat-label">Subject</span>
         </div>

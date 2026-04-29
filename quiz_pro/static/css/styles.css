@@ -118,6 +118,7 @@ a:hover { color: var(--cornflower-dark); }
 .navbar-links a:hover { background: var(--floral-white); color: var(--cornflower); }
 
 /* butts :) */
+button.btn { font-size: 1.05rem; line-height: 1.6; } /* match <a> baseline */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -136,18 +137,18 @@ a:hover { color: var(--cornflower-dark); }
 .btn:hover  { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .btn:active { transform: translateY(0); box-shadow: none; }
 
-.btn-primary   { background: var(--cornflower);  color: var(--white);      border-color: var(--cornflower); }
-.btn-secondary { background: var(--white);        color: var(--cornflower); border-color: var(--cornflower); }
-.btn-success   { background: var(--sage);         color: var(--white);      border-color: var(--sage); }
-.btn-accent    { background: var(--butter);       color: var(--text-dark);  border-color: var(--butter-dark); }
+.btn-primary { background: var(--cornflower); color: var(--white); border-color: var(--cornflower); }
+.btn-secondary { background: var(--white); color: var(--cornflower); border-color: var(--cornflower); }
+.btn-success { background: var(--sage); color: var(--white); border-color: var(--sage); }
+.btn-accent { background: var(--butter); color: var(--text-dark); border-color: var(--butter-dark); }
 
-.btn-primary:hover   { background: var(--cornflower-dark); border-color: var(--cornflower-dark); color: var(--white); }
+.btn-primary:hover { background: var(--cornflower-dark); border-color: var(--cornflower-dark); color: var(--white); }
 .btn-secondary:hover { background: var(--cornflower); color: var(--white); }
-.btn-success:hover   { background: var(--sage-dark); border-color: var(--sage-dark); color: var(--white); }
-.btn-accent:hover    { background: var(--butter-dark); border-color: var(--butter-dark); color: var(--white); }
+.btn-success:hover { background: var(--sage-dark); border-color: var(--sage-dark); color: var(--white); }
+.btn-accent:hover { background: var(--butter-dark); border-color: var(--butter-dark); color: var(--white); }
 
-.btn-sm   { font-size: 0.9rem; padding: 0.35rem 1rem; }
-.btn-lg   { font-size: 1.2rem; padding: 0.75rem 2rem; }
+.btn-sm { font-size: 0.9rem; padding: 0.35rem 1rem; }
+.btn-lg { font-size: 1.2rem; padding: 0.75rem 2rem; }
 .btn-full { width: 100%; justify-content: center; margin-top: 0.5rem; }
 
 /* layout */
@@ -364,6 +365,13 @@ footer a:hover { color: var(--cornflower); }
 .score-ring-wrap svg   { width: 100%; height: 100%; }
 .results-score-summary { font-size: 1.15rem; font-family: 'Fredoka', sans-serif; color: var(--text-dark); margin: 0.75rem 0 1.75rem; }
 
+/* breakdown */
+.breakdown-row               { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+.breakdown-question          { font-family: 'Fredoka', sans-serif; font-size: 1rem; font-weight: 600; color: var(--text-dark); }
+.breakdown-answer            { font-size: 0.92rem; width: 100%; }
+.breakdown-answer--correct   { color: var(--sage-dark);  font-weight: 600; }
+.breakdown-answer--incorrect { color: #B94040;            font-weight: 600; }
+
 /* profile stats */
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
 .stat-card  { margin-bottom: 0; padding: 1.5rem 1rem; }
@@ -388,13 +396,123 @@ footer a:hover { color: var(--cornflower); }
 .score-attempt-value--mid  { color: var(--cornflower-dark); }
 .score-attempt-value--low  { color: #B94040; }
 
-/* responsive */
+/* viewports */
+
+/* large desktops — widen the content cap */
+@media (min-width: 1400px) {
+    main,
+    .container,
+    .messages,
+    .quiz-grid {
+        max-width: 1200px;
+    }
+    h1 { font-size: 2.8rem; }
+}
+
+/* ── hamburger button (hidden on desktop) ── */
+.navbar-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition);
+    z-index: 200;
+}
+.navbar-toggle:hover { background: var(--floral-white); }
+.navbar-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--text-dark);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* animate to ✕ when open */
+.navbar--open .navbar-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar--open .navbar-toggle span:nth-child(2) { opacity: 0; }
+.navbar--open .navbar-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── tablet & mobile (≤ 992px) ── */
+@media (max-width: 992px) {
+
+    /* show the hamburger */
+    .navbar-toggle { display: flex; }
+
+    /* navbar becomes a column container when open */
+    .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 64px;
+        padding: 0 1.5rem;
+        align-items: center;
+    }
+
+    /* hide nav links by default; reveal when .navbar--open */
+    .navbar-links {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        width: 100%;
+        padding: 6px 0 14px;
+        border-top: 1.5px solid var(--border);
+        margin-top: 4px;
+    }
+    .navbar--open .navbar-links { display: flex; }
+
+    /* full-width touch-friendly links */
+    .navbar-links li { width: 100%; }
+    .navbar-links a {
+        display: block;
+        width: 100%;
+        padding: 0.75rem 1rem;
+        font-size: 1.05rem;
+        border-radius: var(--radius-md);
+    }
+
+    /* quiz grid: single column */
+    .quiz-grid { grid-template-columns: 1fr; }
+
+    /* stats grid: 2 columns */
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── mobile (≤ 640px) ── */
 @media (max-width: 640px) {
-    .navbar { padding: 0 1.2rem; height: 60px; }
+    .navbar { padding: 0 1rem; min-height: 60px; }
     .navbar-logo { font-size: 1.5rem; }
-    .navbar-links a { font-size: 0.9rem; padding: 0.3rem 0.7rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.5rem; }
-    main { padding: 1.5rem 1rem 3rem; }
-    .card { padding: 1.3rem; }
+
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.2rem; }
+
+    main { padding: 1.25rem 1rem 3rem; }
+
+    .card { padding: 1.2rem 1.1rem; }
+    .results-card { padding: 2rem 1.2rem; }
+
+    /* buttons stack full-width in tight spots */
+    .btn-lg { font-size: 1.05rem; padding: 0.65rem 1.5rem; }
+
+    /* quiz stats row: tighter gap */
+    .quiz-stats { gap: 1.5rem; }
+    .stat-value { font-size: 1.35rem; }
+
+    /* score ring slightly smaller */
+    .score-ring-wrap { width: 140px; height: 140px; }
+
+    /* profile stats: single column */
+    .stats-grid { grid-template-columns: 1fr; }
+
+    /* timer + question header stack */
+    .flex-between { flex-wrap: wrap; gap: 0.6rem; }
+
+    /* messages full-bleed */
+    .messages { padding: 0 0.75rem; }
 }

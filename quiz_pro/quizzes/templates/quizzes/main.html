@@ -7,7 +7,7 @@
 <div class="flex-between mb-3 flex-wrap" style="gap:1rem;">
     <div>
         <h1 style="margin-bottom:0.25rem;">All Quizzes</h1>
-        <p class="text-muted" style="margin:0;">Pick a quiz and start learning 🚀</p>
+        <p class="text-muted" style="margin:0;">Pick a quiz and start learning 🌱</p>
     </div>
     <div class="flex gap-1 flex-wrap">
         <a href="?subject=" class="btn btn-secondary btn-sm {% if not request.GET.subject %}btn-primary{% endif %}">All</a>
@@ -47,7 +47,7 @@
 {% else %}
     <!-- no quizzes match filter -->
     <div class="card text-center empty-state">
-        <div class="empty-state-icon">🎯</div>
+        <div class="empty-state-icon">🍂</div>
         <h3>No quizzes yet</h3>
         <p class="text-muted">Check back soon — new quizzes are on the way!</p>
     </div>

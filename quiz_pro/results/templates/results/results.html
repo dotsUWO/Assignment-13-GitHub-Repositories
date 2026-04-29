@@ -52,13 +52,45 @@
     <hr class="divider">
 
     <!-- retry/back buttons -->
-    <div class="flex results-actions">
+    <div class="flex gap-2 results-actions">
         {% if quiz %}
         <a href="{% url 'questions:take' quiz.pk %}" class="btn btn-secondary">Try Again</a>
         {% endif %}
         <a href="{% url 'quizzes:list' %}" class="btn btn-primary">Browse Quizzes →</a>
     </div>
 </div>
+
+<!-- quiz review -->
+{% if breakdown %}
+<div class="card mt-3">
+    <h3 class="card-title mb-3">Quiz Breakdown</h3>
+    {% for item in breakdown %}
+    <div class="score-attempt-row breakdown-row mb-2">
+        <div class="flex-between" style="width:100%;">
+            <span class="breakdown-question">Q{{ forloop.counter }}. {{ item.question }}</span>
+            {% if item.is_correct %}
+                <span class="badge badge-green">✓ Correct</span>
+            {% else %}
+                <span class="badge badge-coral">✗ Incorrect</span>
+            {% endif %}
+        </div>
+        <div class="breakdown-answer">
+            <span class="text-muted">Your answer: </span>
+            <span class="{% if item.is_correct %}breakdown-answer--correct{% else %}breakdown-answer--incorrect{% endif %}">
+                {{ item.your_answer }}
+            </span>
+        </div>
+        {% if not item.is_correct %}
+        <div class="breakdown-answer">
+            <span class="text-muted">Correct answer: </span>
+            <span class="breakdown-answer--correct">{{ item.correct_answer }}</span>
+        </div>
+        {% endif %}
+    </div>
+    {% if not forloop.last %}<hr class="divider">{% endif %}
+    {% endfor %}
+</div>
+{% endif %}
 
 {% endblock %}
 

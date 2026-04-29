@@ -14,24 +14,36 @@
 <body>
 
     <!-- ── NAVBAR ── -->
-    <nav class="navbar">
+    <nav class="navbar" id="navbar">
         <a class="navbar-logo" href="{% url 'home' %}">
             Quizli<span class="logo-dot"></span>
         </a>
+
+        <button class="navbar-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <ul class="navbar-links">
             <li><a href="{% url 'home' %}">Home</a></li>
             <li><a href="{% url 'quizzes:list' %}">Quizzes</a></li>
             {% if user.is_authenticated %}
                 <li><a href="{% url 'results:scores' %}">Profile</a></li>
-                <li><a href="{% url 'logout' %}" class="btn btn-secondary btn-sm">Log Out</a></li>
+                <li>
+                    <form method="POST" action="{% url 'accounts:logout' %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-secondary btn-sm">Log Out</button>
+                    </form>
+                </li>
             {% else %}
                 <li><a href="{% url 'login' %}">Log In</a></li>
-                <li><a href="/accounts/register" class="btn btn-primary btn-sm">Register</a></li>
+                <li><form method="GET" action="{% url 'accounts:register' %}" style="display:inline;"><button type="submit" class="btn btn-secondary btn-sm">Register</button></form></li>
             {% endif %}
         </ul>
     </nav>
 
-    <!-- ── DJANGO MESSAGES ── -->
+    <!--
     {% if messages %}
     <div class="messages">
         {% for message in messages %}
@@ -40,7 +52,7 @@
         </div>
         {% endfor %}
     </div>
-    {% endif %}
+    {% endif %}-->
 
     <!-- ── PAGE CONTENT ── -->
     <main>
@@ -53,5 +65,23 @@
     </footer>
 
     {% block extra_js %}{% endblock %}
+
+    <script>
+        const navbar    = document.getElementById('navbar');
+        const navToggle = document.getElementById('navToggle');
+
+        navToggle.addEventListener('click', () => {
+            const open = navbar.classList.toggle('navbar--open');
+            navToggle.setAttribute('aria-expanded', open);
+        });
+
+        // close menu when any nav link is clicked
+        navbar.querySelectorAll('.navbar-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('navbar--open');
+                navToggle.setAttribute('aria-expanded', 'false');
+            });
+        });
+    </script>
 </body>
 </html>
