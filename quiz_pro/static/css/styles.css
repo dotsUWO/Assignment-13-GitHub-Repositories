@@ -741,7 +741,7 @@ footer a:hover { color: var(--cornflower); }
 
 /* viewports */
 
-/* large desktops — widen the content cap */
+/* large desktops - widen the content cap */
 @media (min-width: 1400px) {
     main,
     .container,
@@ -1031,3 +1031,108 @@ footer a:hover { color: var(--cornflower); }
 
 .student-scores-summary::-webkit-details-marker { display: none; }
 .student-scores-summary:hover { color: var(--cornflower-dark); }
+/* ─── Utility classes extracted from inline styles ─── */
+
+/* Layout helpers */
+.form-inline          { display: inline; }
+.quiz-nav-row         { display: flex; justify-content: space-between; margin-top: 1.5rem; }
+.quiz-nav-right       { margin-left: auto; display: flex; gap: 0.5rem; }
+.flex-center-wrap     { display: flex; align-items: center; flex-wrap: wrap; }
+.breakdown-row-inner  { width: 100%; }
+
+/* Score history card header */
+.score-history-card-header { margin: 0; }
+
+/* Assignment card info row */
+.assignment-meta-row  { display: flex; align-items: center; flex-wrap: wrap; margin-bottom: 0.35rem; gap: 0.5rem; }
+.assignment-info-text { font-size: 0.85rem; margin: 0; }
+.assignment-date-text { font-size: 0.8rem; margin-top: 0.25rem; }
+
+/* Assignment hint card */
+.assignment-hint-card { padding: 1rem 1.25rem; }
+.assignment-hint-text { margin: 0; font-size: 0.9rem; }
+
+/* Main page */
+.page-title-header    { display: flex; align-items: center; gap: 1rem; }
+.page-title           { margin-bottom: 0.25rem; }
+.page-subtitle        { margin: 0; }
+.filter-row           { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+
+/* Profile page */
+.profile-header       { gap: 1rem; }
+.teacher-badge        { font-size: 0.75rem; vertical-align: middle; }
+.pending-badge        { margin-left: 4px; }
+.profile-email        { margin: 0; }
+
+/* Student avatar (small, circular) */
+.student-avatar-sm {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+}
+.student-avatar-xs {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border);
+}
+
+/* Student scores page header */
+.student-scores-email { margin: 0; }
+
+/* Teacher tab */
+.teacher-hint-text    { font-size: 0.9rem; }
+.student-name-heading { margin: 0; }
+.student-meta-text    { font-size: 0.82rem; margin: 0; }
+.assigned-quizzes-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-mid);
+    margin-bottom: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.assigned-quiz-name   { font-size: 0.88rem; }
+.assigned-score-value { font-size: 0.85rem; }
+.no-quizzes-text      { padding: 0.5rem; margin: 0; font-size: 0.85rem; }
+
+/* Btn danger (remove student) */
+.btn-danger-outline {
+    background: transparent;
+    border: 1.5px solid #E08080;
+    color: #E08080;
+}
+.btn-danger-outline:hover {
+    background: #FDE8E8;
+    border-color: #C04040;
+    color: #C04040;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Unassign button */
+.btn-unassign {
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    font-size: 0.8rem;
+    padding: 0.1rem 0.3rem;
+    cursor: pointer;
+}
+.btn-unassign:hover { color: #B94040; }
+
+/* stat-card-value coral (missing variant) */
+.stat-card-value--coral { color: #C0442A; }
+
+
+/* flex align-items helpers */
+.flex-align-center { display: flex; align-items: center; }
+
+/* badge size variants */
+.badge-xs { font-size: 0.72rem; }
+
+/* JS-hidden elements (display toggled by JS, start hidden) */
+.js-hidden { display: none; }

@@ -1,21 +1,20 @@
 {% extends "base.html" %}
 
-{% block title %}Quizzes — Quizli{% endblock %}
+{% block title %}Quizzes - Quizli{% endblock %}
 
 {% block content %}
 <!-- header w/ filters -->
-<!-- header w/ filters -->
 <div class="mb-3">
-    <div class="flex gap-2" style="align-items:center;">
+    <div class="page-title-header">
         <div>
-            <h1 style="margin-bottom:0.25rem;">Kid Quizzes</h1>
-            <p class="text-muted" style="margin:0;">Pick a quiz and start learning 🌱</p>
+            <h1 class="page-title">Kid Quizzes</h1>
+            <p class="text-muted page-subtitle">Pick a quiz and start learning 🌱</p>
         </div>
         {% if user.is_authenticated %}
         <img src="/static/avatars/{{ current_avatar }}" alt="Your avatar" class="profile-avatar-img--sm">
         {% endif %}
     </div>
-    <div class="flex gap-1 flex-wrap" style="margin-top:0.75rem;">
+    <div class="filter-row">
         <a href="?subject=" class="btn btn-secondary btn-sm {% if not request.GET.subject %}btn-primary{% endif %}">All</a>
         <a href="?subject=Math" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Math' %}btn-primary{% endif %}">Math</a>
         <a href="?subject=English" class="btn btn-secondary btn-sm {% if request.GET.subject == 'English' %}btn-primary{% endif %}">English</a>
@@ -55,7 +54,7 @@
     <div class="card text-center empty-state">
         <div class="empty-state-icon">🍂</div>
         <h3>No quizzes yet</h3>
-        <p class="text-muted">Check back soon — new quizzes are on the way!</p>
+        <p class="text-muted">Check back soon - new quizzes are on the way!</p>
     </div>
 {% endif %}
 

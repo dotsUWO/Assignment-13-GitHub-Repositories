@@ -7,7 +7,9 @@
 <div class="flex-between mb-3 flex-wrap">
     <div>
         <h2 class="mb-1">Choose Your Avatar</h2>
-        <p class="text-muted">Earn 100% on quizzes to unlock new avatars</p>
+        {% if not request.user.profile.is_teacher %}
+            <p class="text-muted">Earn 100% on quizzes to unlock new avatars</p>
+        {% endif %}
     </div>
     <a href="{% url 'accounts:profile' %}" class="btn btn-secondary btn-sm">← Back to Profile</a>
 </div>

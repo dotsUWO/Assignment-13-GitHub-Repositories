@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ quiz.name }} — Quizli{% endblock %}
+{% block title %}{{ quiz.name }} - Quizli{% endblock %}
 
 {% block content %}
 
@@ -18,7 +18,7 @@
 
 <!-- progress bar -->
 <div class="progress-wrap mb-3">
-    <div class="progress-bar" id="progress-bar" style="width: 0%;"></div>
+    <div class="progress-bar" id="progress-bar"></div>
 </div>
 
 <form method="POST" id="quiz-form">
@@ -39,7 +39,7 @@
                     type="radio"
                     name="question_{{ question.pk }}"
                     value="{{ answer.pk }}"
-                    style="display:none;"
+                    class="sr-only"
                     onchange="selectAnswer(this, '{{ question.pk }}')"
                 >
                 {{ answer.text }}
@@ -50,10 +50,12 @@
     {% endfor %}
 
     <!-- prev/next/submit -->
-    <div class="flex-between mt-3">
-        <button type="button" class="btn btn-secondary" id="btn-prev" onclick="changeQuestion(-1)" style="display:none;">← Previous</button>
-        <button type="button" class="btn btn-primary" id="btn-next" onclick="changeQuestion(1)">Next →</button>
-        <button type="submit" class="btn btn-success btn-lg" id="btn-submit" style="display:none;">Submit Quiz ✓</button>
+    <div class="quiz-nav-row">
+        <button type="button" class="btn btn-secondary js-hidden" id="btn-prev" onclick="changeQuestion(-1)">← Previous</button>
+        <div class="quiz-nav-right">
+            <button type="button" class="btn btn-primary" id="btn-next" onclick="changeQuestion(1)">Next →</button>
+            <button type="submit" class="btn btn-success btn-lg js-hidden" id="btn-submit">Submit Quiz ✓</button>
+        </div>
     </div>
 </form>
 

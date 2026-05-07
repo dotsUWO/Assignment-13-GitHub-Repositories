@@ -54,6 +54,9 @@
     <div class="flex gap-2 results-actions">
         {% if quiz %}
         <a href="{% url 'questions:take' quiz.pk %}" class="btn btn-secondary">Try Again</a>
+            {% if not request.user.profile.is_teacher %}
+                <a href="{% url 'accounts:profile' %}?tab=assignments" class="btn btn-primary">← Go to Assignments</a>
+            {% endif %}
         {% endif %}
         <a href="{% url 'quizzes:list' %}" class="btn btn-primary">Browse Quizzes →</a>
     </div>
@@ -65,7 +68,7 @@
     <h3 class="card-title mb-3">Quiz Breakdown</h3>
     {% for item in breakdown %}
     <div class="score-attempt-row breakdown-row mb-2">
-        <div class="flex-between" style="width:100%;">
+        <div class="flex-between breakdown-row-inner">
             <span class="breakdown-question">Q{{ forloop.counter }}. {{ item.question }}</span>
             {% if item.is_correct %}
                 <span class="badge badge-green">✓ Correct</span>
@@ -109,9 +112,16 @@
         if (current >= finalScore) clearInterval(anim);
     }, 20);
 
+    const audioFile =
+        finalScore >= 100 ? '/static/audio/success.mp3' :
+        finalScore > 50   ? '/static/audio/passed.mp3'  :
+                            '/static/audio/failed.mp3';
+    new Audio(audioFile).play();
+
     {% if score >= 100 %}
     confetti({ particleCount: 300, spread: 90, origin: { x: 1, y: 0.9 } });
     confetti({ particleCount: 300, spread: 90, origin: { x: 0, y: 0.9 } });
     {% endif %}
+
 </script>
 {% endblock %}

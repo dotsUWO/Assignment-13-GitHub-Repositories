@@ -34,7 +34,7 @@ def quiz_take_view(request, pk):
             breakdown.append({
                 'question':       question.text,
                 'your_answer':    selected_text or 'No answer',
-                'correct_answer': correct_answer.text if correct_answer else '—',
+                'correct_answer': correct_answer.text if correct_answer else '-',
                 'is_correct':     is_correct,
             })
 

@@ -31,14 +31,14 @@
             {% if user.is_authenticated %}
                 <li><a href="{% url 'accounts:profile' %}">Profile</a></li>
                 <li>
-                    <form method="POST" action="{% url 'accounts:logout' %}" style="display:inline;">
+                    <form method="POST" action="{% url 'accounts:logout' %}" class="form-inline">
                         {% csrf_token %}
                         <button type="submit" class="btn btn-secondary btn-sm">Log Out</button>
                     </form>
                 </li>
             {% else %}
                 <li><a href="{% url 'login' %}">Log In</a></li>
-                <li><form method="GET" action="{% url 'accounts:register' %}" style="display:inline;"><button type="submit" class="btn btn-secondary btn-sm">Register</button></form></li>
+                <li><form method="GET" action="{% url 'accounts:register' %}" class="form-inline"><button type="submit" class="btn btn-secondary btn-sm">Register</button></form></li>
             {% endif %}
         </ul>
     </nav>
