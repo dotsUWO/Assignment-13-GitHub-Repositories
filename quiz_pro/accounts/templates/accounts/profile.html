@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Quizli{% endblock %}
+
+{% block content %}
+
+<!-- header -->
+<div class="flex-between mb-3 flex-wrap profile-header">
+    <div class="flex gap-2" style="align-items:center;">
+        <div class="profile-avatar-wrap">
+            <img src="/static/avatars/{{ current_avatar }}" alt="Your avatar" class="profile-avatar-img">
+        </div>
+        <div>
+            <h2 class="profile-username">
+                {{ request.user.username }}
+                {% if is_teacher %}<span class="badge badge-blue" style="font-size:0.75rem; vertical-align:middle;">Teacher / Parent</span>{% endif %}
+            </h2>
+            <p class="text-muted profile-email">{{ request.user.email }}</p>
+            <a href="{% url 'accounts:avatar' %}" class="btn btn-secondary btn-sm mt-1">Change Avatar</a>
+        </div>
+    </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="profile-tabs mb-3">
+    <button class="profile-tab profile-tab--active" data-tab="scores">📊 Score History</button>
+    <button class="profile-tab" data-tab="assignments">📋 Assignments
+        {% if pending_count %}
+            <span class="badge badge-coral" style="margin-left:4px;">{{ pending_count }}</span>
+        {% endif %}
+    </button>
+    {% if is_teacher %}
+    <button class="profile-tab" data-tab="teacher">🏫 My Students</button>
+    {% endif %}
+</div>
+
+{% include "accounts/scores_tab.html" %}
+{% include "accounts/assignments_tab.html" %}
+{% include "accounts/teacher_tab.html" %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // ── Tab switching ──
+    const tabs   = document.querySelectorAll('.profile-tab');
+    const panels = document.querySelectorAll('.profile-tab-content');
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const target = tab.dataset.tab;
+            tabs.forEach(t => t.classList.remove('profile-tab--active'));
+            tab.classList.add('profile-tab--active');
+            panels.forEach(p => {
+                p.style.display = p.id === `tab-${target}` ? 'block' : 'none';
+            });
+        });
+    });
+
+    // ── Assign Quiz dropdown ──
+    // Move all menus to <body> so nothing clips them
+    document.querySelectorAll('.assign-dropdown-menu').forEach(menu => {
+        document.body.appendChild(menu);
+    });
+
+    let activeMenu = null;
+
+    function closeAllDropdowns() {
+        document.querySelectorAll('.assign-dropdown-menu').forEach(m => {
+            m.style.display = 'none';
+        });
+        activeMenu = null;
+    }
+
+    document.addEventListener('click', function (e) {
+        const toggle = e.target.closest('.assign-dropdown-toggle');
+
+        if (toggle) {
+            e.stopPropagation();
+            const wrap   = toggle.closest('.assign-dropdown-wrap');
+            const menu   = wrap.dataset.menuId
+                ? document.getElementById(wrap.dataset.menuId)
+                : wrap.querySelector('.assign-dropdown-menu') || activeMenu;
+
+            // Find the menu that belongs to this button using index
+            const allToggles = Array.from(document.querySelectorAll('.assign-dropdown-toggle'));
+            const allMenus   = Array.from(document.querySelectorAll('.assign-dropdown-menu'));
+            const idx        = allToggles.indexOf(toggle);
+            const menu2      = allMenus[idx];
+            if (!menu2) return;
+
+            const isOpen = menu2.style.display === 'block';
+            closeAllDropdowns();
+            if (isOpen) return;
+
+            const btnRect = toggle.getBoundingClientRect();
+            const scrollY = window.scrollY || window.pageYOffset;
+            const scrollX = window.scrollX || window.pageXOffset;
+
+            menu2.style.position   = 'absolute';
+            menu2.style.visibility = 'hidden';
+            menu2.style.display    = 'block';
+            menu2.style.top        = '0px';
+            menu2.style.left       = '0px';
+
+            const menuW = menu2.offsetWidth;
+            const menuH = menu2.offsetHeight;
+
+            const top  = btnRect.bottom + scrollY + 6;
+            const left = btnRect.right + scrollX - menuW;
+
+            menu2.style.top        = top + 'px';
+            menu2.style.left       = left + 'px';
+            menu2.style.visibility = 'visible';
+            activeMenu = menu2;
+            return;
+        }
+
+        if (!e.target.closest('.assign-dropdown-menu')) {
+            closeAllDropdowns();
+        }
+    });
+
+    window.addEventListener('scroll', closeAllDropdowns, true);
+    window.addEventListener('resize', closeAllDropdowns);
+</script>
+{% endblock %}

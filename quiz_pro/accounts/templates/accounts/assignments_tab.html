@@ -1,0 +1,44 @@
+<div class="profile-tab-content" id="tab-assignments" style="display:none;">
+    {% if pending_assignments %}
+        <div class="card mb-2" style="padding: 1rem 1.25rem;">
+            <p class="text-muted" style="margin:0; font-size:0.9rem;">Quizzes assigned to you by your teacher or parent. Complete them and your scores will be saved automatically!</p>
+        </div>
+        {% for assignment in pending_assignments %}
+        <div class="card score-history-card assignment-card">
+            <div class="flex-between flex-wrap gap-2">
+                <div>
+                    <div class="flex gap-1" style="align-items:center; flex-wrap:wrap; margin-bottom:0.35rem;">
+                        <span class="badge
+                            {% if assignment.quiz.subject == 'Math' %}badge-blue
+                            {% elif assignment.quiz.subject == 'English' %}badge-yellow
+                            {% elif assignment.quiz.subject == 'Science' %}badge-green
+                            {% elif assignment.quiz.subject == 'Social Studies' %}badge-coral
+                            {% else %}badge-grey{% endif %}">
+                            {{ assignment.quiz.subject }}
+                        </span>
+                        <h3 class="score-history-card-header" style="margin:0;">{{ assignment.quiz.name }}</h3>
+                    </div>
+                    <p class="text-muted" style="font-size:0.85rem; margin:0;">
+                        {{ assignment.quiz.topic }} &nbsp;·&nbsp;
+                        📝 {{ assignment.quiz.num_of_questions }} question{{ assignment.quiz.num_of_questions|pluralize }} &nbsp;·&nbsp;
+                        ⏱ {{ assignment.quiz.time }} min
+                    </p>
+                    <p class="text-muted" style="font-size:0.8rem; margin-top:0.25rem;">
+                        Assigned by <strong>{{ assignment.assigned_by.username }}</strong> on {{ assignment.created|date:"M j, Y" }}
+                    </p>
+                </div>
+                <a href="{% url 'questions:take' assignment.quiz.pk %}" class="btn btn-primary btn-sm">Start →</a>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card text-center empty-state">
+            <div class="empty-state-icon">{% if assignments_received %}🎉{% else %}📋{% endif %}</div>
+            <h3>{% if assignments_received %}All done!{% else %}No assignments yet{% endif %}</h3>
+            <p class="text-muted">
+                {% if assignments_received %}You've completed all your assigned quizzes. Great work!
+                {% else %}Your teacher or parent hasn't assigned any quizzes yet.{% endif %}
+            </p>
+        </div>
+    {% endif %}
+</div>

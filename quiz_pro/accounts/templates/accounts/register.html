@@ -78,6 +78,23 @@
                 {% endif %}
             </div>
 
+            <!-- Teacher / Parent checkbox -->
+            <div class="form-group teacher-checkbox-wrap">
+                <label class="teacher-checkbox-label" for="id_is_teacher">
+                    <input
+                        type="checkbox"
+                        name="is_teacher"
+                        id="id_is_teacher"
+                        {% if form.is_teacher.value %}checked{% endif %}
+                    >
+                    <span class="teacher-checkbox-text">
+                        <span class="teacher-checkbox-icon">🏫</span>
+                        I am a teacher or parent
+                    </span>
+                </label>
+                <p class="text-muted teacher-checkbox-hint">Lets you add students or children and assign quizzes to them.</p>
+            </div>
+
             <button type="submit" class="btn btn-primary btn-lg btn-full">
                 Create Account 🎉
             </button>

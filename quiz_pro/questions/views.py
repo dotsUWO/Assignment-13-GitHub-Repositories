@@ -1,6 +1,8 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from quizzes.models import Quiz
 from results.models import Result
+from accounts.models import Assignment
+
 
 def quiz_take_view(request, pk):
     quiz = get_object_or_404(Quiz, pk=pk)
@@ -40,6 +42,13 @@ def quiz_take_view(request, pk):
 
         if request.user.is_authenticated:
             Result.objects.create(quiz=quiz, user=request.user, score=percentage)
+
+            # Mark any matching assignments as completed
+            Assignment.objects.filter(
+                assigned_to=request.user,
+                quiz=quiz,
+                completed=False,
+            ).update(completed=True, completed_score=percentage)
 
         # store breakdown in session so results page can read it
         request.session['quiz_breakdown'] = breakdown

@@ -536,6 +536,208 @@ footer a:hover { color: var(--cornflower); }
     line-height: 1.3;
     max-width: 90px;
 }
+/* ─── Teacher/Parent checkbox on register ─── */
+
+.teacher-checkbox-wrap {
+    background: var(--floral-white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.teacher-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+}
+
+.teacher-checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--cornflower);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.teacher-checkbox-icon {
+    font-size: 1.1rem;
+}
+
+.teacher-checkbox-hint {
+    font-size: 0.82rem;
+    margin: 0;
+    padding-left: 1.65rem;
+}
+
+/* ─── Profile tabs ─── */
+
+.profile-tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0;
+    margin-bottom: 1.25rem;
+}
+
+.profile-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    padding: 0.55rem 1rem;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.profile-tab:hover {
+    color: var(--text-dark);
+    background: var(--border);
+}
+
+.profile-tab--active {
+    color: var(--cornflower);
+    border-bottom-color: var(--cornflower);
+    background: transparent;
+}
+
+/* ─── Assignment cards ─── */
+
+.assignment-card {
+    border-left: 4px solid var(--cornflower);
+}
+
+/* ─── Add student form ─── */
+
+.add-student-form {
+    margin-top: 0.75rem;
+}
+
+.add-student-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.add-student-input {
+    flex: 1;
+    padding: 0.55rem 0.85rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    background: var(--white);
+    color: var(--text-dark);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.add-student-input:focus {
+    outline: none;
+    border-color: var(--cornflower);
+    box-shadow: 0 0 0 3px rgba(100,149,237,0.15);
+}
+
+/* ─── Student panel ─── */
+
+.student-panel {
+    border-top: 3px solid var(--cornflower);
+}
+
+/* ─── Assign dropdown ─── */
+
+.assign-dropdown {
+    position: relative;
+}
+
+.assign-dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+}
+
+.assign-dropdown summary::-webkit-details-marker { display: none; }
+
+.assign-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 50;
+    min-width: 260px;
+    max-height: 280px;
+    overflow-y: auto;
+    padding: 0.4rem 0;
+    box-shadow: var(--shadow-md);
+}
+
+.assign-quiz-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.85rem;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.assign-quiz-btn:hover {
+    background: var(--floral-white);
+}
+
+/* ─── Assigned quiz list (inside teacher panel) ─── */
+
+.assigned-quiz-list {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.assigned-quiz-row {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+}
+
+.assigned-quiz-row:last-child {
+    border-bottom: none;
+}
+
+/* ─── Student score details ─── */
+
+.student-scores-details {
+    margin-top: 0.5rem;
+}
+
+.student-scores-summary {
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--cornflower);
+    font-weight: 600;
+    user-select: none;
+    list-style: none;
+    padding: 0.3rem 0;
+}
+
+.student-scores-summary::-webkit-details-marker { display: none; }
+.student-scores-summary:hover { color: var(--cornflower-dark); }
 
 /* viewports */
 
@@ -657,3 +859,175 @@ footer a:hover { color: var(--cornflower); }
     /* messages full-bleed */
     .messages { padding: 0 0.75rem; }
 }
+/* ─── Teacher/Parent checkbox on register ─── */
+
+.teacher-checkbox-wrap {
+    background: var(--floral-white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.teacher-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 0.3rem;
+}
+
+.teacher-checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--cornflower);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.teacher-checkbox-icon { font-size: 1.1rem; }
+
+.teacher-checkbox-hint {
+    font-size: 0.82rem;
+    margin: 0;
+    padding-left: 1.65rem;
+}
+
+/* ─── Profile tabs ─── */
+
+.profile-tabs {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 1.25rem;
+}
+
+.profile-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    padding: 0.55rem 1rem;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-mid);
+    cursor: pointer;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.profile-tab:hover { color: var(--text-dark); background: var(--border); }
+
+.profile-tab--active {
+    color: var(--cornflower);
+    border-bottom-color: var(--cornflower);
+    background: transparent;
+}
+
+/* ─── Assignment cards ─── */
+
+.assignment-card { border-left: 4px solid var(--cornflower); }
+
+/* ─── Add student form ─── */
+
+.add-student-form { margin-top: 0.75rem; }
+
+.add-student-row {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+}
+
+.add-student-input {
+    flex: 1;
+    padding: 0.55rem 0.85rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    background: var(--white);
+    color: var(--text-dark);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.add-student-input:focus {
+    outline: none;
+    border-color: var(--cornflower);
+    box-shadow: 0 0 0 3px rgba(100,149,237,0.15);
+}
+
+/* ─── Student panel ─── */
+
+.student-panel { border-top: 3px solid var(--cornflower); }
+
+/* ─── Assign dropdown ─── */
+
+.assign-dropdown-wrap { position: relative; }
+
+.assign-dropdown-menu {
+    position: absolute;
+    z-index: 9999;
+    width: 220px;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0.4rem 0;
+    box-shadow: var(--shadow-md);
+}
+
+.assign-quiz-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.85rem;
+    background: transparent;
+    border: none;
+    text-align: left;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.assign-quiz-btn:hover { background: var(--floral-white); }
+
+/* ─── Assigned quiz list ─── */
+
+.assigned-quiz-list {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.assigned-quiz-row {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+}
+
+.assigned-quiz-row:last-child { border-bottom: none; }
+
+/* ─── Student score details ─── */
+
+.student-scores-details { margin-top: 0.5rem; }
+
+.student-scores-summary {
+    cursor: pointer;
+    font-size: 0.88rem;
+    color: var(--cornflower);
+    font-weight: 600;
+    user-select: none;
+    list-style: none;
+    padding: 0.3rem 0;
+}
+
+.student-scores-summary::-webkit-details-marker { display: none; }
+.student-scores-summary:hover { color: var(--cornflower-dark); }

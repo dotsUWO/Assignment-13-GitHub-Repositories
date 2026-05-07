@@ -1,0 +1,161 @@
+{% if is_teacher %}
+<div class="profile-tab-content" id="tab-teacher" style="display:none;">
+
+    <!-- Add Student -->
+    <div class="card mb-3">
+        <h3 class="mb-2">➕ Add Student or Child</h3>
+        <p class="text-muted" style="font-size:0.9rem;">They must already have a Quizli account. Search by their username or email address.</p>
+        <form method="POST" action="{% url 'accounts:add_student' %}" class="add-student-form">
+            {% csrf_token %}
+            <div class="add-student-row">
+                <input type="text" name="username_or_email" placeholder="Username or email address" class="add-student-input" required>
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+            </div>
+        </form>
+    </div>
+
+    {% if students_data %}
+        {% for sd in students_data %}
+        <div class="card mb-3 student-panel">
+
+            <!-- student header -->
+            <div class="flex-between flex-wrap gap-2 mb-2">
+                <div class="flex gap-2" style="align-items:center;">
+                    <img src="/static/avatars/{{ sd.student.profile.avatar }}" alt="{{ sd.student.username }}" style="width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--border);">
+                    <div>
+                        <h3 style="margin:0;">{{ sd.student.username }}</h3>
+                        <p class="text-muted" style="font-size:0.82rem; margin:0;">{{ sd.student.email }} &nbsp;·&nbsp; {{ sd.total_taken }} quiz{{ sd.total_taken|pluralize:"zes" }} taken</p>
+                    </div>
+                </div>
+                <div class="flex gap-1">
+
+                    <!-- Assign Quiz dropdown -->
+                    <div class="assign-dropdown-wrap">
+                        <button type="button" class="btn btn-secondary btn-sm assign-dropdown-toggle">Assign Quiz ▾</button>
+                        <div class="assign-dropdown-menu card" style="display:none;">
+                            {% if all_quizzes %}
+                                {% for quiz in all_quizzes %}
+                                <form method="POST" action="{% url 'accounts:assign_quiz' sd.student.pk %}">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="quiz_id" value="{{ quiz.pk }}">
+                                    <button type="submit" class="assign-quiz-btn">
+                                        <span class="badge
+                                            {% if quiz.subject == 'Math' %}badge-blue
+                                            {% elif quiz.subject == 'English' %}badge-yellow
+                                            {% elif quiz.subject == 'Science' %}badge-green
+                                            {% elif quiz.subject == 'Social Studies' %}badge-coral
+                                            {% else %}badge-grey{% endif %}">{{ quiz.subject }}</span>
+                                        {{ quiz.name }}
+                                    </button>
+                                </form>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-muted" style="padding:0.5rem; margin:0; font-size:0.85rem;">No quizzes available.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <form method="POST" action="{% url 'accounts:remove_student' sd.student.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-sm" style="background:transparent;border:1.5px solid #E08080;color:#E08080;" onclick="return confirm('Remove {{ sd.student.username }} from your students?')">Remove</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Assigned quizzes with status + score -->
+            {% if sd.assignments %}
+            <div class="mb-2">
+                <p style="font-size:0.82rem; font-weight:600; color:var(--text-mid); margin-bottom:0.4rem; text-transform:uppercase; letter-spacing:0.04em;">Assigned Quizzes</p>
+                <div class="assigned-quiz-list">
+                    {% for a in sd.assignments %}
+                    <div class="assigned-quiz-row flex-between">
+                        <div class="flex gap-1" style="align-items:center;">
+                            {% if a.completed %}
+                                <span class="badge badge-green" style="font-size:0.72rem;">✓ Done</span>
+                            {% else %}
+                                <span class="badge badge-grey" style="font-size:0.72rem;">Pending</span>
+                            {% endif %}
+                            <span style="font-size:0.88rem;">{{ a.quiz.name }}</span>
+                        </div>
+                        <div class="flex gap-1" style="align-items:center;">
+                            {% if a.completed and a.completed_score is not None %}
+                                <span class="score-attempt-value
+                                    {% if a.completed_score >= 80 %}score-attempt-value--high
+                                    {% elif a.completed_score >= 50 %}score-attempt-value--mid
+                                    {% else %}score-attempt-value--low{% endif %}"
+                                    style="font-size:0.85rem;">
+                                    {{ a.completed_score|floatformat:0 }}%
+                                </span>
+                            {% endif %}
+                            <form method="POST" action="{% url 'accounts:unassign_quiz' a.pk %}">
+                                {% csrf_token %}
+                                <button type="submit" style="background:transparent;border:none;color:var(--text-light);font-size:0.8rem;padding:0.1rem 0.3rem;cursor:pointer;" title="Remove assignment">✕</button>
+                            </form>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Score history -->
+            <details class="student-scores-details">
+                <summary class="student-scores-summary">📊 View Score History</summary>
+                <div style="margin-top:0.75rem;">
+                    {% if sd.grouped_by_subject %}
+                        {% for subject, subject_data in sd.grouped_by_subject.items %}
+                        <div class="mb-2">
+                            <h3 class="subject-section-header" style="font-size:1rem;">{{ subject }}</h3>
+                            <div class="stats-grid mb-1" style="grid-template-columns:repeat(3,1fr);">
+                                <div class="card stat-card text-center" style="padding:0.5rem;">
+                                    <div class="stat-card-value stat-card-value--yellow" style="font-size:1.2rem;">{{ subject_data.stats.best }}%</div>
+                                    <div class="text-muted stat-card-label" style="font-size:0.7rem;">Best</div>
+                                </div>
+                                <div class="card stat-card text-center" style="padding:0.5rem;">
+                                    <div class="stat-card-value stat-card-value--coral" style="font-size:1.2rem;">{{ subject_data.stats.lowest }}%</div>
+                                    <div class="text-muted stat-card-label" style="font-size:0.7rem;">Lowest</div>
+                                </div>
+                                <div class="card stat-card text-center" style="padding:0.5rem;">
+                                    <div class="stat-card-value stat-card-value--green" style="font-size:1.2rem;">{{ subject_data.stats.avg }}%</div>
+                                    <div class="text-muted stat-card-label" style="font-size:0.7rem;">Avg</div>
+                                </div>
+                            </div>
+                            {% for quiz_name, attempts in subject_data.quizzes.items %}
+                            <div class="card score-history-card" style="margin-bottom:0.5rem;">
+                                <div class="flex-between mb-1">
+                                    <span style="font-size:0.9rem;font-weight:600;">{{ quiz_name }}</span>
+                                    <span class="badge badge-blue">{{ attempts|length }} attempt{{ attempts|length|pluralize }}</span>
+                                </div>
+                                {% for result in attempts %}
+                                <div class="score-attempt-row">
+                                    <span class="score-attempt-value
+                                        {% if result.score >= 80 %}score-attempt-value--high
+                                        {% elif result.score >= 50 %}score-attempt-value--mid
+                                        {% else %}score-attempt-value--low{% endif %}">
+                                        {{ result.score|floatformat:0 }}%
+                                    </span>
+                                    <span class="text-muted score-attempt-date">{{ result.created|date:"M j, Y · g:i A" }}</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted" style="font-size:0.88rem;">{{ sd.student.username }} hasn't taken any quizzes yet.</p>
+                    {% endif %}
+                </div>
+            </details>
+
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="card text-center empty-state">
+            <div class="empty-state-icon">👨‍🎓</div>
+            <h3>No students yet</h3>
+            <p class="text-muted">Add a student or child above to get started.</p>
+        </div>
+    {% endif %}
+
+</div>
+{% endif %}
