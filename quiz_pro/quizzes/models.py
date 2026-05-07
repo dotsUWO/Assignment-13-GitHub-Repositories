@@ -2,7 +2,7 @@ from django.db import models
 
 #subject options - add history? look into other subs
 DIFF_CHOICES = (
-    ('Math', 'Math'),
+    ('math', 'math'),
     ('English', 'English'),
     ('Science', 'Science'),
     ('Social Studies', 'Social Studies'),
@@ -11,7 +11,7 @@ DIFF_CHOICES = (
 
 class Quiz(models.Model):
     name = models.CharField(max_length=150)
-    subject = models.CharField(max_length=50, choices=DIFF_CHOICES, default='Math')
+    subject = models.CharField(max_length=50, choices=DIFF_CHOICES, default='math')
     topic = models.CharField(max_length=150)
     num_of_questions = models.IntegerField()
     time = models.IntegerField(help_text='duration of the quiz in minutes')

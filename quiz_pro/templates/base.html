@@ -13,7 +13,7 @@
 </head>
 <body>
 
-    <!-- ── NAVBAR ── -->
+    <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
         <a class="navbar-logo" href="{% url 'home' %}">
             Quizli<span class="logo-dot"></span>
@@ -29,7 +29,7 @@
             <li><a href="{% url 'home' %}">Home</a></li>
             <li><a href="{% url 'quizzes:list' %}">Quizzes</a></li>
             {% if user.is_authenticated %}
-                <li><a href="{% url 'results:scores' %}">Profile</a></li>
+                <li><a href="{% url 'accounts:profile' %}">Profile</a></li>
                 <li>
                     <form method="POST" action="{% url 'accounts:logout' %}" style="display:inline;">
                         {% csrf_token %}
@@ -54,14 +54,14 @@
     </div>
     {% endif %}-->
 
-    <!-- ── PAGE CONTENT ── -->
+    <!-- PAGE CONTENT -->
     <main>
         {% block content %}{% endblock %}
     </main>
 
-    <!-- ── FOOTER ── -->
+    <!-- FOOTER -->
     <footer>
-        <p>© {% now "Y" %} Quizli &mdash; Learning made fun 🌱</p>
+        <p>© {% now "Y" %} Quizli - Learning made fun 🌱</p>
     </footer>
 
     {% block extra_js %}{% endblock %}

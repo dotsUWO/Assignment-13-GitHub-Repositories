@@ -13,6 +13,6 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='quiz',
             name='subject',
-            field=models.CharField(choices=[('Math', 'Math'), ('English', 'English'), ('Science', 'Science')], default='Math', max_length=7),
+            field=models.CharField(choices=[('math', 'math'), ('English', 'English'), ('Science', 'Science')], default='math', max_length=7),
         ),
     ]

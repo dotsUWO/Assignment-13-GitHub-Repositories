@@ -14,8 +14,15 @@ class QuizListView(ListView):
             qs = qs.filter(subject=subject)
         return qs
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        if self.request.user.is_authenticated:
+            context['current_avatar'] = self.request.user.profile.avatar
+        else:
+            context['current_avatar'] = 'Ditto.png'
+        return context
+
 
 def quiz_detail_view(request, pk):
-    #fetch quiz by primary key else 404
     quiz = get_object_or_404(Quiz, pk=pk)
     return render(request, 'quizzes/quiz_detail.html', {'obj': quiz})

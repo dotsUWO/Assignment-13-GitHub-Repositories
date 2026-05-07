@@ -4,18 +4,24 @@
 
 {% block content %}
 <!-- header w/ filters -->
-<div class="flex-between mb-3 flex-wrap" style="gap:1rem;">
-    <div>
-        <h1 style="margin-bottom:0.25rem;">All Quizzes</h1>
-        <p class="text-muted" style="margin:0;">Pick a quiz and start learning 🌱</p>
+<!-- header w/ filters -->
+<div class="mb-3">
+    <div class="flex gap-2" style="align-items:center;">
+        <div>
+            <h1 style="margin-bottom:0.25rem;">Kid Quizzes</h1>
+            <p class="text-muted" style="margin:0;">Pick a quiz and start learning 🌱</p>
+        </div>
+        {% if user.is_authenticated %}
+        <img src="/static/avatars/{{ current_avatar }}" alt="Your avatar" class="profile-avatar-img--sm">
+        {% endif %}
     </div>
-    <div class="flex gap-1 flex-wrap">
+    <div class="flex gap-1 flex-wrap" style="margin-top:0.75rem;">
         <a href="?subject=" class="btn btn-secondary btn-sm {% if not request.GET.subject %}btn-primary{% endif %}">All</a>
         <a href="?subject=Math" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Math' %}btn-primary{% endif %}">Math</a>
         <a href="?subject=English" class="btn btn-secondary btn-sm {% if request.GET.subject == 'English' %}btn-primary{% endif %}">English</a>
         <a href="?subject=Science" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Science' %}btn-primary{% endif %}">Science</a>
-        <a href="?subject=Social Studies" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Science' %}btn-primary{% endif %}">Social Studies</a>
-        <a href="?subject=Other" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Science' %}btn-primary{% endif %}">Other</a>
+        <a href="?subject=Social Studies" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Social Studies' %}btn-primary{% endif %}">Social Studies</a>
+        <a href="?subject=Other" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Other' %}btn-primary{% endif %}">Other</a>
     </div>
 </div>
 

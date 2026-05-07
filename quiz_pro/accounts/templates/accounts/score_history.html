@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile - Quizli{% endblock %}
+
+{% block content %}
+
+<!-- header -->
+<div class="flex-between mb-3 flex-wrap profile-header">
+    <div class="flex gap-2" style="align-items:center;">
+        <div class="profile-avatar-wrap">
+            <img src="/static/avatars/{{ current_avatar }}" alt="Your avatar" class="profile-avatar-img">
+        </div>
+        <div>
+            <h2 class="profile-username">{{ request.user.username }}'s Score History</h2>
+            <p class="text-muted profile-email">{{ request.user.email }}</p>
+            <a href="{% url 'accounts:avatar' %}" class="btn btn-secondary btn-sm mt-1">Change Avatar</a>
+        </div>
+    </div>
+</div>
+
+<!-- overall stat cards
+<h3 class="score-history-header">Score History</h3>
+<div class="stats-grid">
+    <div class="card stat-card text-center">
+        <div class="stat-card-value stat-card-value--blue">{{ total_taken }}</div>
+        <div class="text-muted stat-card-label">Quizzes Taken</div>
+    </div>
+    <div class="card stat-card text-center">
+        <div class="stat-card-value stat-card-value--green">{{ avg_score }}%</div>
+        <div class="text-muted stat-card-label">Average Score</div>
+    </div>
+    <div class="card stat-card text-center">
+        <div class="stat-card-value stat-card-value--yellow">{{ best_score }}%</div>
+        <div class="text-muted stat-card-label">Best Score</div>
+    </div>
+</div> -->
+
+<!-- score history -->
+{% if grouped_by_subject %}
+    {% for subject, subject_data in grouped_by_subject.items %}
+    <div class="mb-3">
+
+        <!-- subject heading -->
+        <h3 class="subject-section-header">{{ subject }}</h3>
+
+        <!-- per-subject stat cards -->
+        <div class="stats-grid mb-2">
+            <div class="card stat-card text-center">
+                <div class="stat-card-value stat-card-value--yellow">{{ subject_data.stats.best }}%</div>
+                <div class="text-muted stat-card-label">Best Score</div>
+            </div>
+            <div class="card stat-card text-center">
+                <div class="stat-card-value stat-card-value--coral">{{ subject_data.stats.lowest }}%</div>
+                <div class="text-muted stat-card-label">Lowest Score</div>
+            </div>
+            <div class="card stat-card text-center">
+                <div class="stat-card-value stat-card-value--green">{{ subject_data.stats.avg }}%</div>
+                <div class="text-muted stat-card-label">Average</div>
+            </div>
+        </div>
+
+        <!-- quizzes within subject -->
+        {% for quiz_name, attempts in subject_data.quizzes.items %}
+        <div class="card score-history-card">
+            <div class="flex-between mb-2">
+                <h3 class="score-history-card-header">{{ quiz_name }}</h3>
+                <span class="badge badge-blue">{{ attempts|length }} attempt{{ attempts|length|pluralize }}</span>
+            </div>
+            <div class="score-attempts-list">
+                {% for result in attempts %}
+                <div class="score-attempt-row">
+                    <span class="score-attempt-value
+                        {% if result.score >= 80 %}score-attempt-value--high
+                        {% elif result.score >= 50 %}score-attempt-value--mid
+                        {% else %}score-attempt-value--low{% endif %}">
+                        {{ result.score|floatformat:0 }}%
+                    </span>
+                    <span class="text-muted score-attempt-date">{{ result.created|date:"M j, Y · g:i A" }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="card text-center empty-state">
+        <div class="empty-state-icon">🍂</div>
+        <h3>No quizzes taken yet</h3>
+        <p class="text-muted mb-2">Complete a quiz to see your scores here.</p>
+        <a href="{% url 'quizzes:list' %}" class="btn btn-primary">Browse Quizzes →</a>
+    </div>
+{% endif %}
+
+{% endblock %}

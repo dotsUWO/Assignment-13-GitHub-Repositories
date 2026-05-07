@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Choose Avatar - Quizli{% endblock %}
+
+{% block content %}
+
+<div class="flex-between mb-3 flex-wrap">
+    <div>
+        <h2 class="mb-1">Choose Your Avatar</h2>
+        <p class="text-muted">Earn 100% on quizzes to unlock new avatars</p>
+    </div>
+    <a href="{% url 'accounts:profile' %}" class="btn btn-secondary btn-sm">← Back to Profile</a>
+</div>
+
+<!-- current avatar display -->
+<div class="card text-center mb-3 avatar-current-card">
+    <p class="text-muted mb-1">Current Avatar</p>
+    <img src="/static/avatars/{{ current_avatar }}" alt="Current avatar" class="avatar-current-img">
+</div>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% for group in avatar_groups %}
+    <div class="card avatar-group-card mb-3">
+        <div class="flex-between mb-2 flex-wrap">
+            <h3 class="avatar-group-title">{{ group.name }}</h3>
+            {% if group.subject %}
+            <span class="badge
+                {% if group.subject == 'Math' %}badge-blue
+                {% elif group.subject == 'Science' %}badge-green
+                {% elif group.subject == 'English' %}badge-yellow
+                {% elif group.subject == 'Social Studies' %}badge-coral
+                {% elif group.subject == 'Any' %}badge-grey
+                {% elif group.subject == 'Default' %}badge-grey
+                {% endif %}">{{ group.subject }}</span>
+            {% endif %}
+        </div>
+        {% if group.hint %}
+            <p class="text-muted avatar-group-hint mb-2">{{ group.hint }}</p>
+        {% endif %}
+
+        <div class="avatar-stages-row">
+            {% for stage in group.stages %}
+            <div class="avatar-stage {% if stage.is_selected %}avatar-stage--selected{% endif %} {% if not stage.is_unlocked %}avatar-stage--locked{% endif %}">
+                <div class="avatar-stage-img-wrap">
+                    <img
+                        src="/static/avatars/{{ stage.file }}"
+                        alt="{{ stage.label }}"
+                        class="avatar-stage-img {% if not stage.is_unlocked %}avatar-stage-img--locked{% endif %}"
+                    >
+                    {% if not stage.is_unlocked %}
+                        <div class="avatar-lock-overlay">🔒</div>
+                    {% endif %}
+                    {% if stage.is_selected %}
+                        <div class="avatar-selected-badge">✓</div>
+                    {% endif %}
+                </div>
+                <p class="avatar-stage-label">{{ stage.label }}</p>
+                {% if not stage.is_unlocked %}
+                    <p class="avatar-stage-req text-muted">{{ stage.req }}</p>
+                {% endif %}
+                {% if stage.is_unlocked %}
+                    <button
+                        type="submit"
+                        name="avatar"
+                        value="{{ stage.file }}"
+                        class="btn btn-sm {% if stage.is_selected %}btn-primary{% else %}btn-secondary{% endif %} mt-1"
+                        {% if stage.is_selected %}disabled{% endif %}
+                    >
+                        {% if stage.is_selected %}Selected{% else %}Select{% endif %}
+                    </button>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+</form>
+
+{% endblock %}

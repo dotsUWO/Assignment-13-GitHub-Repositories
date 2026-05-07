@@ -1,12 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}Results — Quizli{% endblock %}
+{% block title %}Results - Quizli{% endblock %}
 
 {% block content %}
-
 <div class="card text-center results-card">
 
-    <!-- score ring -->
+    <!-- score donut -->
     <div class="score-ring-wrap">
         <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
             <circle cx="60" cy="60" r="50" fill="none" stroke="var(--border)" stroke-width="12"/>
@@ -42,7 +41,7 @@
     </h1>
 
     {% if quiz %}
-    <p class="text-muted results-quiz-name">{{ quiz.name }} &mdash; {{ quiz.topic }}</p>
+    <p class="text-muted results-quiz-name">{{ quiz.name }} - {{ quiz.topic }}</p>
     {% endif %}
 
     <p class="results-score-summary">
@@ -95,6 +94,7 @@
 {% endblock %}
 
 {% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.9.1/tsparticles.confetti.bundle.min.js"></script>
 <script>
     const finalScore = {{ score }};
     const circumference = 314;
@@ -108,5 +108,10 @@
         arc.style.strokeDashoffset = circumference - (current / 100) * circumference;
         if (current >= finalScore) clearInterval(anim);
     }, 20);
+
+    {% if score >= 100 %}
+    confetti({ particleCount: 300, spread: 90, origin: { x: 1, y: 0.9 } });
+    confetti({ particleCount: 300, spread: 90, origin: { x: 0, y: 0.9 } });
+    {% endif %}
 </script>
 {% endblock %}
