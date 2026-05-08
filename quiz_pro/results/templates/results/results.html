@@ -1,8 +1,7 @@
 {% extends "base.html" %}
-
 {% block title %}Results - Quizli{% endblock %}
-
 {% block content %}
+
 <div class="card text-center results-card">
 
     <!-- score donut -->
@@ -20,6 +19,7 @@
                 stroke-dashoffset="314"
                 transform="rotate(-90 60 60)"
             />
+            <!-- donut having issues appearing correctly trying inline CSS -->
             <text
                 x="60" y="60"
                 text-anchor="middle"
@@ -36,7 +36,7 @@
     <!-- result message -->
     <h1 class="results-title">
         {% if score >= 100 %}🎉 Excellent!
-        {% elif score >= 80 %}👍 Good Job!
+        {% elif score >= 70 %}👍 Good Job!
         {% else %}🙂 Keep Practising!{% endif %}
     </h1>
 
@@ -50,22 +50,22 @@
 
     <hr class="divider">
 
-    <!-- retry/back buttons -->
+    <!-- retry, assignment, and back buttons -->
     <div class="flex gap-2 results-actions">
         {% if quiz %}
         <a href="{% url 'questions:take' quiz.pk %}" class="btn btn-secondary">Try Again</a>
-            {% if not request.user.profile.is_teacher %}
-                <a href="{% url 'accounts:profile' %}?tab=assignments" class="btn btn-primary">← Go to Assignments</a>
+            {% if request.user.is_authenticated and not request.user.profile.is_teacher %}
+                <a href="{% url 'accounts:profile' %}?tab=assignments" class="btn btn-primary">Go to Assignments</a>
             {% endif %}
         {% endif %}
-        <a href="{% url 'quizzes:list' %}" class="btn btn-primary">Browse Quizzes →</a>
+        <a href="{% url 'quizzes:list' %}" class="btn btn-primary">Browse Quizzes</a>
     </div>
 </div>
 
-<!-- quiz review -->
+<!-- quiz breakdown -->
 {% if breakdown %}
 <div class="card mt-3">
-    <h3 class="card-title mb-3">Quiz Breakdown</h3>
+    <h3 class="card-title mb-3">Quiz Review</h3>
     {% for item in breakdown %}
     <div class="score-attempt-row breakdown-row mb-2">
         <div class="flex-between breakdown-row-inner">
@@ -99,29 +99,7 @@
 {% block extra_js %}
 <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.9.1/tsparticles.confetti.bundle.min.js"></script>
 <script>
-    const finalScore = {{ score }};
-    const circumference = 314;
-    const arc  = document.getElementById('score-arc');
-    const text = document.getElementById('score-text');
-    let current = 0;
-
-    const anim = setInterval(() => {
-        current = Math.min(current + 2, finalScore);
-        text.textContent = current + '%';
-        arc.style.strokeDashoffset = circumference - (current / 100) * circumference;
-        if (current >= finalScore) clearInterval(anim);
-    }, 20);
-
-    const audioFile =
-        finalScore >= 100 ? '/static/audio/success.mp3' :
-        finalScore > 50   ? '/static/audio/passed.mp3'  :
-                            '/static/audio/failed.mp3';
-    new Audio(audioFile).play();
-
-    {% if score >= 100 %}
-    confetti({ particleCount: 300, spread: 90, origin: { x: 1, y: 0.9 } });
-    confetti({ particleCount: 300, spread: 90, origin: { x: 0, y: 0.9 } });
-    {% endif %}
-
+    window.QUIZ_FINAL_SCORE = {{ score }};
 </script>
+<script src="/static/js/results.js"></script>
 {% endblock %}

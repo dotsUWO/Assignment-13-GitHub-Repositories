@@ -1,8 +1,7 @@
 {% extends "base.html" %}
-
 {% block title %}Quizzes - Quizli{% endblock %}
-
 {% block content %}
+
 <!-- header w/ filters -->
 <div class="mb-3">
     <div class="page-title-header">
@@ -21,6 +20,7 @@
         <a href="?subject=Science" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Science' %}btn-primary{% endif %}">Science</a>
         <a href="?subject=Social Studies" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Social Studies' %}btn-primary{% endif %}">Social Studies</a>
         <a href="?subject=Other" class="btn btn-secondary btn-sm {% if request.GET.subject == 'Other' %}btn-primary{% endif %}">Other</a>
+        <a href="{% url 'videos' %}" class="btn btn-secondary btn-sm">Study In The Learning Center →</a>
     </div>
 </div>
 
@@ -34,12 +34,10 @@
                 <span class="badge {% if quiz.subject == 'Math' %}badge-blue{% elif quiz.subject == 'English' %}badge-yellow{% elif quiz.subject == 'Science' %}badge-green{% elif quiz.subject == 'Social Studies' %}badge-coral{% else %}badge-grey{% endif %}">{{ quiz.subject }}</span>
                 <span class="text-muted quiz-card-meta">⏱ {{ quiz.time }} min</span>
             </div>
-
+            <!-- description -->
             <h3 class="card-title mt-1">{{ quiz.name }}</h3>
             <p class="card-muted">{{ quiz.topic }}</p>
-
             <hr class="divider">
-
             <div class="flex-between">
                 <span class="text-muted quiz-card-actions">
                     📝 {{ quiz.num_of_questions }} question{{ quiz.num_of_questions|pluralize }}
@@ -50,7 +48,7 @@
         {% endfor %}
     </div>
 {% else %}
-    <!-- no quizzes match filter -->
+    <!-- no quizzes match filter or none created -->
     <div class="card text-center empty-state">
         <div class="empty-state-icon">🍂</div>
         <h3>No quizzes yet</h3>

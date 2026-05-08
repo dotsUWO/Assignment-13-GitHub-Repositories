@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Quizli - Learning Center{% endblock %}
+{% block content %}
+
+<div class="home-hero">
+    <!-- heading area -->
+    <div class="home-hero-text">
+        <h1 class="home-hero-title">Learning Center</h1>
+        <p class="home-hero-subtitle">
+            Quizli offers a variety of resources to introduce kids to Math, English, Science, and Social Studies. Then children can practice what they learned through interactive quizzes.
+        </p>
+        <div class="home-hero-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'quizzes:list' %}" class="btn btn-primary btn-lg">Browse Quizzes →</a>
+                <a href="{% url 'accounts:profile' %}" class="btn btn-secondary btn-lg">My Profile</a>
+            {% else %}
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg">Get Started For Free!</a>
+                <a href="{% url 'quizzes:list' %}" class="btn btn-secondary btn-lg">Browse Quizzes</a>
+            {% endif %}
+        </div>
+    </div>
+    <!-- blob -->
+    <div class="home-hero-blob" aria-hidden="true">
+        <div class="blob-inner">
+            <span class="blob-badge blob-badge--math badge badge-blue">Math</span>
+            <span class="blob-badge blob-badge--science badge badge-green">Science</span>
+            <span class="blob-badge blob-badge--english badge badge-yellow">English</span>
+            <span class="blob-badge blob-badge--ss badge badge-coral">Social Studies</span>
+            <span class="blob-badge blob-badge--emoji blob-badge--brain">🧠</span>
+            <span class="blob-badge blob-badge--emoji blob-badge--star">⭐</span>
+            <span class="blob-badge blob-badge--emoji blob-badge--trophy">🏆</span>
+        </div>
+    </div>
+</div>
+
+<!-- learning videos -->
+<div class="home-section">
+    <hr class="divider">
+    <h2 class="home-section-title">Math</h2>
+    <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/AuX7nPBqDts"
+                title="Basic addition | Addition and subtraction | Arithmetic | Khan Academy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+    </div>
+    <hr class="divider">
+    <h2 class="home-section-title">English</h2>
+    <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/_II6ySgUtWc"
+                title="Learn About Nouns, Adjectives, &amp; Verbs! 📚 StoryBots: Answer Time | Netflix Jr"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+    </div>
+    <hr class="divider">
+    <h2 class="home-section-title">Science</h2>
+    <div class="video-wrap">
+        <iframe width="1840" height="1035" src="https://www.youtube.com/embed/TD3XSIE4ymo"
+                title="The Water Cycle for Kids | Learn all about the water cycle"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+    </div>
+    <hr class="divider">
+    <h2 class="home-section-title">Social Studies</h2>
+    <div class="video-wrap">
+        <iframe src="https://www.youtube.com/embed/KxqHQ1ZNbc4"
+                title="US History for Kids | Social Studies for Grade 3 | Kids Academy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen></iframe>
+    </div>
+    <hr class="divider">
+    <p class="home-hero-subtitle">More learning opportunities coming soon...</p>
+</div>
+
+{% endblock %}

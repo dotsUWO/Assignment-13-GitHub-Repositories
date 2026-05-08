@@ -18,15 +18,23 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from quizzes.views import QuizListView
+from django.shortcuts import render
+
+def videos(request):
+    return render(request, 'videos.html')
+
+def home_view(request):
+    return render(request, 'home.html')
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('', QuizListView.as_view(), name='home'),
+    path('', home_view, name='home'),
+    path('videos/', videos, name='videos'),
     path('quizzes/', include('quizzes.urls', namespace='quizzes')),
     path('quizzes/', include('questions.urls', namespace='questions')),
     path('results/', include('results.urls', namespace='results')),
     path('accounts/', include('accounts.urls', namespace='accounts')),
     path('accounts/', include('django.contrib.auth.urls')),
 ]
+
 urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

@@ -63,52 +63,8 @@
 
 {% block extra_js %}
 <script>
-    const totalQuestions = {{ question_data|length }};
-    const totalSeconds   = {{ quiz.time }} * 60;
-    let current          = 1;
-    let secondsLeft      = totalSeconds;
-
-    //timer
-    const display = document.getElementById('time-display');
-    const timerEl = document.getElementById('timer');
-
-    const interval = setInterval(() => {
-        secondsLeft--;
-        const m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
-        const s = (secondsLeft % 60).toString().padStart(2, '0');
-        display.textContent = `${m}:${s}`;
-        if (secondsLeft <= 60) timerEl.classList.add('warning');
-        if (secondsLeft <= 0) {
-            clearInterval(interval);
-            document.getElementById('quiz-form').submit();
-        }
-    }, 1000);
-
-    //nav
-    function showQuestion(n) {
-        document.querySelectorAll('.question-card').forEach(c => c.style.display = 'none');
-        document.getElementById(`q-card-${n}`).style.display = 'block';
-
-        document.getElementById('btn-prev').style.display   = n > 1 ? 'inline-flex' : 'none';
-        document.getElementById('btn-next').style.display   = n < totalQuestions ? 'inline-flex' : 'none';
-        document.getElementById('btn-submit').style.display = n === totalQuestions ? 'inline-flex' : 'none';
-
-        //update progress bar
-        const pct = ((n - 1) / totalQuestions) * 100;
-        document.getElementById('progress-bar').style.width = pct + '%';
-    }
-
-    function changeQuestion(dir) {
-        current = Math.min(Math.max(current + dir, 1), totalQuestions);
-        showQuestion(current);
-    }
-
-    //answer
-    function selectAnswer(input, questionPk) {
-        //remove selected from all labels for this question
-        document.querySelectorAll(`label[id^="label-${questionPk}-"]`).forEach(l => l.classList.remove('selected'));
-        //add selected to the parent label
-        input.closest('label').classList.add('selected');
-    }
+    window.QUIZ_TOTAL_QUESTIONS = {{ question_data|length }};
+    window.QUIZ_TIME_MINUTES = {{ quiz.time }};
 </script>
+<script src="/static/js/quiz_take.js"></script>
 {% endblock %}

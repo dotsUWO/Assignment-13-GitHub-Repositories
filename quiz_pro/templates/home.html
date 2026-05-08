@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block title %}Quizli - Home{% endblock %}
+{% block content %}
+
+<!-- header -->
+<div class="home-hero">
+    <div class="home-hero-text">
+        <!--<span class="badge badge-green home-hero-badge">Free &amp; for kids 🌱</span>-->
+        <h1 class="home-hero-title">Make Learning Fun</h1>
+        <p class="home-hero-subtitle">
+            Quizli helps kids practise Math, English, Science, and Social Studies through short, fun quizzes! Level up to earn avatars along the way.
+        </p>
+        <div class="home-hero-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'quizzes:list' %}" class="btn btn-primary btn-lg">Browse Quizzes →</a>
+                <a href="{% url 'accounts:profile' %}" class="btn btn-secondary btn-lg">My Profile</a>
+            {% else %}
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg">Get Started For Free!</a>
+                <a href="{% url 'quizzes:list' %}" class="btn btn-secondary btn-lg">Browse Quizzes</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- blob -->
+    <div class="home-hero-blob" aria-hidden="true">
+        <div class="blob-inner">
+            <span class="blob-badge blob-badge--math badge badge-blue">Math</span>
+            <span class="blob-badge blob-badge--science badge badge-green">Science</span>
+            <span class="blob-badge blob-badge--english badge badge-yellow">English</span>
+            <span class="blob-badge blob-badge--ss badge badge-coral">Social Studies</span>
+            <span class="blob-badge blob-badge--emoji blob-badge--brain">🧠</span>
+            <span class="blob-badge blob-badge--emoji blob-badge--star">⭐</span>
+            <span class="blob-badge blob-badge--emoji blob-badge--trophy">🏆</span>
+        </div>
+    </div>
+</div>
+
+<!-- visual steps -->
+<div class="home-section">
+    <h2 class="home-section-title">How it works</h2>
+    <div class="home-steps">
+        <div class="card home-step-card">
+            <div class="home-step-num">1</div>
+            <div class="home-step-icon">📚</div>
+            <h3>Pick a quiz</h3>
+            <p>Choose from dozens of quizzes across four subjects.</p>
+        </div>
+        <div class="home-step-divider" aria-hidden="true">→</div>
+        <div class="card home-step-card">
+            <div class="home-step-num">2</div>
+            <div class="home-step-icon">✏️</div>
+            <h3>Answer questions</h3>
+            <p>Work through multiple-choice questions at your own pace.</p>
+        </div>
+        <div class="home-step-divider" aria-hidden="true">→</div>
+        <div class="card home-step-card">
+            <div class="home-step-num">3</div>
+            <div class="home-step-icon">🏅</div>
+            <h3>Track &amp; level up</h3>
+            <p>See your score history grow and unlock new avatars!</p>
+        </div>
+    </div>
+</div>
+
+<!-- subjects -->
+<div class="home-section">
+    <h2 class="home-section-title">Targeted Subjects</h2>
+    <div class="home-subjects">
+        <a href="{% url 'quizzes:list' %}?subject=Math" class="card home-subject-card home-subject-card--blue">
+            <span class="home-subject-icon">🔢</span>
+            <h3>Math</h3>
+            <p>Numbers, operations, fractions, geometry &amp; more.</p>
+            <span class="badge badge-blue">Explore →</span>
+        </a>
+        <a href="{% url 'quizzes:list' %}?subject=English" class="card home-subject-card home-subject-card--yellow">
+            <span class="home-subject-icon">📖</span>
+            <h3>English</h3>
+            <p>Reading, vocabulary, grammar &amp; writing skills.</p>
+            <span class="badge badge-yellow">Explore →</span>
+        </a>
+        <a href="{% url 'quizzes:list' %}?subject=Science" class="card home-subject-card home-subject-card--green">
+            <span class="home-subject-icon">🔬</span>
+            <h3>Science</h3>
+            <p>Biology, chemistry, physics &amp; earth science.</p>
+            <span class="badge badge-green">Explore →</span>
+        </a>
+        <a href="{% url 'quizzes:list' %}?subject=Social+Studies" class="card home-subject-card home-subject-card--coral">
+            <span class="home-subject-icon">🌍</span>
+            <h3>Social Studies</h3>
+            <p>History, geography, civics &amp; world cultures.</p>
+            <span class="badge badge-coral">Explore →</span>
+        </a>
+    </div>
+</div>
+
+<!-- about -->
+<div class="home-section" id="about">
+    <h2 class="home-section-title">About Quizli</h2>
+    <div class="card home-about-card">
+        <div class="home-about-grid">
+            <div>
+                <h3 class="mb-1">Why we built this</h3>
+                <p>
+                    Quizli started as a simple idea: make it easier for kids to practise the stuff they learn in school, without it feeling like homework.
+                    Short quizzes, instant feedback, and a little reward system keep kids coming back on their own.
+                </p>
+                <p>
+                    We also wanted to give teachers and parents a lightweight tool to assign targeted practice and see how their students are actually doing.
+                </p>
+            </div>
+            <div>
+                <h3 class="mb-1">What makes Quizli different</h3>
+                <ul class="home-about-list">
+                    <li>
+                        <span class="home-about-check">✓</span>
+                        <span><strong>No ads, no paywalls.</strong> Quizli is completely free for everyone.</span>
+                    </li>
+                    <li>
+                        <span class="home-about-check">✓</span>
+                        <span><strong>Kid-friendly by design.</strong> Big text, clear layouts, animations.</span>
+                    </li>
+                    <li>
+                        <span class="home-about-check">✓</span>
+                        <span><strong>Built-in motivation.</strong> Perfect scores unlock cool avatars.</span>
+                    </li>
+                    <li>
+                        <span class="home-about-check">✓</span>
+                        <span><strong>Teacher &amp; parent tools.</strong> Assign quizzes and track scores.</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!--<hr class="divider">
+
+        <div class="home-stats-row">
+            <div class="home-stat">
+                <div class="home-stat-value">4</div>
+                <div class="home-stat-label">Subjects covered</div>
+            </div>
+            <div class="home-stat">
+                <div class="home-stat-value">18</div>
+                <div class="home-stat-label">Pokémon avatars to unlock</div>
+            </div>
+            <div class="home-stat">
+                <div class="home-stat-value">100%</div>
+                <div class="home-stat-label">Free for students</div>
+            </div>
+        </div>-->
+    </div>
+</div>
+
+<!-- split cars for teachers/parents and kids -->
+<div class="home-section">
+    <div class="card home-teacher-card">
+        <div class="home-teacher-text">
+            <span class="badge badge-blue home-teacher-badge">🏫 For teachers &amp; parents</span>
+            <h2 class="mt-2 mb-1">Assign quizzes, track progress</h2>
+            <p>
+                Create a teacher or parent account and you can add students or children,
+                assign specific quizzes to them, and view their full score history all in one place.
+            </p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary mt-2">Create a Teacher Account →</a>
+            {% elif user.profile.is_teacher %}
+                <a href="{% url 'accounts:profile' %}" class="btn btn-primary mt-2">Go to My Students →</a>
+            {% endif %}
+        </div>
+        <div class="home-kids-text">
+            <span class="badge badge-green home-teacher-badge">🤓 For students</span>
+            <h2 class="mt-2 mb-1">Learn, score, level up</h2>
+            <p>
+                Take quizzes at your own pace, see instant feedback on every answer,
+                and unlock new avatars every time you hit 100%.
+            </p>
+            {% if not user.is_authenticated %}
+                <a href="{% url 'accounts:register' %}" class="btn btn-success mt-2">Create a Student Account →</a>
+            {% elif not user.profile.is_teacher %}
+                <a href="{% url 'quizzes:list' %}" class="btn btn-success mt-2">Browse Quizzes →</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- repetitive
+{% if not user.is_authenticated %}
+<div class="card home-cta-card text-center">
+    <div class="home-cta-icon">🌱</div>
+    <h2 class="mb-1">Ready to start learning?</h2>
+    <p class="mb-2">Create a free account and start earning avatars today.</p>
+    <div class="flex gap-2 flex-center flex-wrap">
+        <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg">Join Quizli Free</a>
+        <a href="{% url 'accounts:login' %}" class="btn btn-secondary btn-lg">Log In</a>
+    </div>
+</div>
+{% endif %}
+-->
+
+{% endblock %}
