@@ -3,11 +3,11 @@ My project is a multi-page website with practice exercises in Math, Science, His
 
 Prefered IDE Pycharm2026.1
 
-Python Interpreters
-Python 3.12
-asgiref 3.11.1
-django 6.0.4
-pip 26.0.1
-pygame 2.6.1
-sqlparse 0.5.5
-tzdata 2026.2
+Python Interpreters:\
+Python 3.12\
+asgiref 3.11.1\
+django 6.0.4\
+pip 26.0.1\
+pygame 2.6.1\
+sqlparse 0.5.5\
+tzdata 2026.2\
