@@ -1,7 +1,7 @@
 # Assignment-13-GitHub-Repositories
 My project is a multi-page website with practice exercises in Math, Science, History, and English and instructional videos to keep children (ages 4-6) learning and having fun. The interactive math exercises support classroom instruction and independent practice through playful challenges. Each activity reinforces learning concepts while helping students build foundational skills in a purposeful, engaging way.
 
-Prefered IDE Pycharm2026.1
+Preferred IDE Pycharm2026.1
 
 Python Interpreters:\
 Python 3.12\
