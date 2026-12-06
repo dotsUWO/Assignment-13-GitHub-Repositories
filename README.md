@@ -10,7 +10,7 @@ django 6.0.4\
 pip 26.0.1\
 pygame 2.6.1\
 sqlparse 0.5.5\
-tzdata 2026.2\
+tzdata 2026.2
 
 To run a Django project, navigate to the folder containing manage.py in your terminal and execute python manage.py runserver\
 To kill the server, in the terminal hit ctrl c
