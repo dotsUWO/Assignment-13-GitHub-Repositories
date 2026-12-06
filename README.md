@@ -10,4 +10,4 @@ django 6.0.4\
 pip 26.0.1\
 pygame 2.6.1\
 sqlparse 0.5.5\
-tzdata 2026.2\
+tzdata 2026.2
